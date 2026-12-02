@@ -1,0 +1,129 @@
+{
+ "actualizado": "2026-12-02T08:00:00-05:00",
+ "registros": [
+  {
+   "id": "d6et3435xluj81cprcrn",
+   "tipo": "despacho",
+   "fecha": "2026-12-01",
+   "kg": 15460,
+   "racimos": 1250,
+   "precio": 698,
+   "cliente": "DAABON PALMA (Báscula EXTRACTORA EL GRAN SINÚ)",
+   "guia": "2200004394 - 120938",
+   "creado": "2026-12-02T02:57:50.184Z"
+  },
+  {
+   "id": "desp-2200003805",
+   "tipo": "despacho",
+   "fecha": "2026-10-23",
+   "kg": 17580,
+   "racimos": 1500,
+   "precio": 698,
+   "cliente": "GRAN SINU",
+   "guia": "2200003805",
+   "creado": "2026-10-24T14:25:00.000Z"
+  },
+  {
+   "id": "fpq0815bdbanwm3jej21",
+   "tipo": "despacho",
+   "fecha": "2026-11-24",
+   "kg": 12020,
+   "racimos": 1000,
+   "precio": 698,
+   "cliente": "Báscula EXTRACTORA EL GRAN SINÚ (DAABON PALMA)",
+   "guia": "2200004288 - 119695",
+   "creado": "2026-11-25T15:17:54.040Z"
+  },
+  {
+   "id": "gasto-202608-mano-obra",
+   "tipo": "gasto",
+   "fecha": "2026-08-31",
+   "detalle": "MANO DE OBRA",
+   "valor": 10000000
+  },
+  {
+   "id": "gasto-202609-mano-obra",
+   "tipo": "gasto",
+   "fecha": "2026-09-30",
+   "detalle": "MANO DE OBRA",
+   "valor": 10000000
+  },
+  {
+   "id": "gasto-202610-mano-obra",
+   "tipo": "gasto",
+   "fecha": "2026-10-31",
+   "detalle": "MANO DE OBRA",
+   "valor": 10000000
+  },
+  {
+   "id": "gasto-20261201-combustible-varios",
+   "tipo": "gasto",
+   "fecha": "2026-11-30",
+   "detalle": "COMBUSTIBLE",
+   "valor": 2000000
+  },
+  {
+   "id": "gasto-20261201-mano-obra",
+   "tipo": "gasto",
+   "fecha": "2026-11-30",
+   "detalle": "MANO DE OBRA",
+   "valor": 10000000
+  },
+  {
+   "id": "gasto-20261201-mecanico",
+   "tipo": "gasto",
+   "fecha": "2026-11-30",
+   "detalle": "MAQUINARIA",
+   "valor": 1500000
+  },
+  {
+   "id": "gasto-20261201-soldador",
+   "tipo": "gasto",
+   "fecha": "2026-11-30",
+   "detalle": "MAQUINARIA",
+   "valor": 1000000
+  },
+  {
+   "id": "lluvia-2026-10-17",
+   "tipo": "lluvia",
+   "fecha": "2026-10-17",
+   "mm": 7
+  },
+  {
+   "id": "lluvia-2026-10-21",
+   "tipo": "lluvia",
+   "fecha": "2026-10-21",
+   "mm": 26
+  },
+  {
+   "id": "lluvia-2026-10-24",
+   "tipo": "lluvia",
+   "fecha": "2026-10-24",
+   "mm": 142
+  },
+  {
+   "id": "lluvia-2026-10-27",
+   "tipo": "lluvia",
+   "fecha": "2026-10-27",
+   "mm": 12
+  },
+  {
+   "id": "lluvia-2026-10-30",
+   "tipo": "lluvia",
+   "fecha": "2026-10-30",
+   "mm": 10
+  },
+  {
+   "id": "lluvia-2026-11-01",
+   "tipo": "lluvia",
+   "fecha": "2026-11-01",
+   "mm": 6
+  },
+  {
+   "id": "lluvia-2026-11-07",
+   "tipo": "lluvia",
+   "fecha": "2026-11-07",
+   "mm": 28
+  }
+ ]
+}

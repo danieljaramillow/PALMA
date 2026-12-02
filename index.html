@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>if(window.navigator.standalone||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches))document.documentElement.classList.add("app")</script>
-<title>Balsora · Historial de producción de palma</title>
+<title>Palma Balsora</title>
 <link rel="icon" type="image/svg+xml" href="logo-palma-k.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#0E1A13">
@@ -20,7 +20,7 @@
 :root{
   --bg:#0E1A13; --panel:#15241B; --panel2:#1B2D22; --line:#2A4234;
   --ink:#ECE6D6; --ink2:#9DB0A2; --ink3:#6C8274;
-  --y22:#4E7C59; --y23:#7FA05A; --y24:#C9A227; --y25:#E08A2B; --y26:#DC4F2A;
+  --y22:#4E7C59; --y23:#7FA05A; --y24:#C9A227; --y25:#E08A2B; --y26:#DC4F2A; --y27:#4FA3C7;
   --fruit:#DC4F2A; --amber:#F0A830; --frond:#6FA96B; --water:#3E8C8A;
 }
 *{box-sizing:border-box}
@@ -30,119 +30,128 @@ body{
   font-family:'Barlow',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
   font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased;
 }
-.num{font-family:'Barlow Condensed','Archivo Narrow','Roboto Condensed',system-ui,sans-serif;font-variant-numeric:tabular-nums}
-.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 80px}
-
-header.top{padding:34px 0 26px;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:clamp(14px,3vw,26px);margin:0 0 18px}
-.brand h1{margin:0!important}
-.logo{width:clamp(76px,14vw,128px);height:auto;flex:none;filter:drop-shadow(0 4px 14px rgba(0,0,0,.35))}
-header.top h1{
+#dash .num{font-family:'Barlow Condensed','Archivo Narrow','Roboto Condensed',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#dash .wrap{max-width:1180px;margin:0 auto;padding:28px 20px 80px}
+#dash header.top{padding:34px 0 26px;border-bottom:1px solid var(--line)}
+#dash .brand{display:flex;align-items:center;gap:clamp(14px,3vw,26px);margin:0 0 18px}
+#dash .brand h1{margin:0!important}
+#dash .logo{width:clamp(76px,14vw,128px);height:auto;flex:none;filter:drop-shadow(0 4px 14px rgba(0,0,0,.35))}
+#dash header.top h1{
   font-family:'Barlow Condensed',system-ui,sans-serif;
   font-size:clamp(46px,9vw,88px); line-height:.92; font-weight:600;
   letter-spacing:-.02em; margin:0 0 10px;
 }
-header.top h1 .thin{font-weight:400;color:var(--frond)}
-header.top p{margin:0;max-width:62ch;color:var(--ink2);font-size:17px}
-.stamp{margin-top:14px;color:var(--ink3);font-size:14px}
-
-.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--line);
+#dash header.top h1 .thin{font-weight:400;color:var(--frond)}
+#dash header.top p{margin:0;max-width:62ch;color:var(--ink2);font-size:17px}
+#dash .stamp{margin-top:14px;color:var(--ink3);font-size:14px}
+#dash .kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--line);
   border:1px solid var(--line);margin:26px 0 8px}
-.kpi{background:var(--panel);padding:16px 14px 14px}
-.kpi .v{font-family:'Barlow Condensed',system-ui,sans-serif;font-size:34px;line-height:1;font-weight:600}
-.kpi .u{font-size:15px;color:var(--ink2);font-weight:400}
-.kpi .k{margin-top:6px;font-size:13.5px;color:var(--ink3);line-height:1.3}
-
-nav.tabs{display:flex;flex-wrap:wrap;gap:0;margin:26px 0 0;border-bottom:1px solid var(--line);
+#dash .kpi{background:var(--panel);padding:16px 14px 14px}
+#dash .kpi .v{font-family:'Barlow Condensed',system-ui,sans-serif;font-size:34px;line-height:1;font-weight:600}
+#dash .kpi .u{font-size:15px;color:var(--ink2);font-weight:400}
+#dash .kpi .k{margin-top:6px;font-size:13.5px;color:var(--ink3);line-height:1.3}
+#dash nav.tabs{display:flex;flex-wrap:wrap;gap:0;margin:26px 0 0;border-bottom:1px solid var(--line);
   position:sticky;top:0;z-index:10;background:var(--bg);padding-top:6px}
-nav.tabs .tab{
+#dash nav.tabs .tab{
   appearance:none;background:none;border:0;border-bottom:2px solid transparent;
   color:var(--ink3);font-family:'Barlow Condensed',system-ui,sans-serif;
   font-size:19px;font-weight:500;letter-spacing:.02em;
   padding:9px 16px 8px;cursor:pointer;white-space:nowrap;transition:color .15s}
-nav.tabs .tab:hover{color:var(--ink2)}
-nav.tabs .tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--fruit)}
-nav.tabs .tab:focus-visible{outline:2px solid var(--amber);outline-offset:-2px}
-section[data-tab]{display:none}
-section[data-tab].vis{display:block}
-section{margin-top:42px}
-section > h2{
+#dash nav.tabs .tab:hover{color:var(--ink2)}
+#dash nav.tabs .tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--fruit)}
+#dash nav.tabs .tab:focus-visible{outline:2px solid var(--amber);outline-offset:-2px}
+#dash section[data-tab]{display:none}
+#dash section[data-tab].vis{display:block}
+#dash section{margin-top:42px}
+#dash section > h2{
   font-family:'Barlow Condensed',system-ui,sans-serif;font-weight:600;
   font-size:30px;line-height:1.1;margin:0 0 4px;letter-spacing:-.01em}
-section > .lead{margin:0 0 16px;color:var(--ink2);max-width:72ch;font-size:15.5px}
-.panel{background:var(--panel);border:1px solid var(--line);padding:18px 16px 12px}
-.grid2{display:grid;grid-template-columns:1.45fr 1fr;gap:18px}
-.grid2b{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-
-.legend{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
-.chip{border:1px solid var(--line);background:var(--panel2);color:var(--ink2);
+#dash section > .lead{margin:0 0 16px;color:var(--ink2);max-width:72ch;font-size:15.5px}
+#dash .panel{background:var(--panel);border:1px solid var(--line);padding:18px 16px 12px}
+#dash .grid2{display:grid;grid-template-columns:1.45fr 1fr;gap:18px}
+#dash .grid2b{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+#dash .legend{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+#dash .chip{border:1px solid var(--line);background:var(--panel2);color:var(--ink2);
   padding:5px 11px 4px;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:7px;
   font-family:'Barlow Condensed',system-ui,sans-serif;letter-spacing:.02em}
-.chip .dot{width:9px;height:9px;border-radius:50%;background:currentColor}
-.chip[aria-pressed="true"]{color:var(--ink);border-color:currentColor}
-.chip[aria-pressed="false"]{opacity:.42}
-.chip:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
-
-.chip select{background:var(--panel2);color:var(--ink);border:1px solid var(--line);
+#dash .chip .dot{width:9px;height:9px;border-radius:50%;background:currentColor}
+#dash .chip[aria-pressed="true"]{color:var(--ink);border-color:currentColor}
+#dash .chip[aria-pressed="false"]{opacity:.42}
+#dash .chip:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+#dash .chip select{background:var(--panel2);color:var(--ink);border:1px solid var(--line);
   font-family:'Barlow Condensed',system-ui,sans-serif;font-size:14px;padding:1px 4px;margin:0 2px;cursor:pointer}
-svg{display:block;width:100%;height:auto;overflow:visible}
-.ax{stroke:var(--line);stroke-width:1}
-.gl{stroke:var(--line);stroke-width:1;stroke-dasharray:2 4}
-.tk{fill:var(--ink3);font-size:12px;font-family:'Barlow Condensed',system-ui,sans-serif}
-.tkb{fill:var(--ink2);font-size:13px;font-family:'Barlow Condensed',system-ui,sans-serif}
-.vlab{fill:var(--ink);font-size:13px;font-family:'Barlow Condensed',system-ui,sans-serif;font-variant-numeric:tabular-nums}
-
-.note{border-left:2px solid var(--amber);padding:2px 0 2px 14px;margin:16px 0 0;
+#dash svg{display:block;width:100%;height:auto;overflow:visible}
+#dash .ax{stroke:var(--line);stroke-width:1}
+#dash .gl{stroke:var(--line);stroke-width:1;stroke-dasharray:2 4}
+#dash .tk{fill:var(--ink3);font-size:12px;font-family:'Barlow Condensed',system-ui,sans-serif}
+#dash .tkb{fill:var(--ink2);font-size:13px;font-family:'Barlow Condensed',system-ui,sans-serif}
+#dash .vlab{fill:var(--ink);font-size:13px;font-family:'Barlow Condensed',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#dash .note{border-left:2px solid var(--amber);padding:2px 0 2px 14px;margin:16px 0 0;
   color:var(--ink2);font-size:15px;max-width:74ch}
-.note b{color:var(--ink);font-weight:600}
-
-h3.sub{font-family:'Barlow Condensed',system-ui,sans-serif;font-size:21px;font-weight:600;
+#dash .note b{color:var(--ink);font-weight:600}
+#dash h3.sub{font-family:'Barlow Condensed',system-ui,sans-serif;font-size:21px;font-weight:600;
   margin:0 0 10px;color:var(--ink)}
-table.mini td{padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
-table.mini td:first-child{color:var(--ink2);text-align:left;width:52%}
-table.mini tr:last-child td{border-bottom:0}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right}
-th:first-child,td:first-child{text-align:left}
-thead th{color:var(--ink3);font-weight:500;font-size:13.5px;border-bottom-color:var(--ink3)}
-tbody tr:hover{background:var(--panel2)}
-td.n{font-family:'Barlow Condensed',system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:17px}
-.flag{color:var(--amber);font-size:13px}
-
-ul.checks{list-style:none;padding:0;margin:8px 0 0}
-ul.checks li{padding:10px 0;border-bottom:1px solid var(--line);color:var(--ink2);font-size:15px}
-ul.checks li:last-child{border-bottom:0}
-ul.checks b{color:var(--ink);font-weight:600}
-
-footer{margin-top:54px;padding-top:18px;border-top:1px solid var(--line);color:var(--ink3);font-size:14px}
-
-@media (max-width:900px){
-  .kpis{grid-template-columns:repeat(2,1fr)}
-  .grid2,.grid2b{grid-template-columns:1fr}
-}
-@media (prefers-reduced-motion:no-preference){
-  .reveal{animation:rise .5s ease-out both}
-  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-}
-
-/* En la app instalada (pantalla de inicio) se oculta el encabezado */
-@media (display-mode: standalone), (display-mode: fullscreen){
-  header.top{display:none}
-  body{padding-top:env(safe-area-inset-top,0px)}
-  nav.tabs{top:env(safe-area-inset-top,0px)}
-}
-html.app header.top{display:none}
+#dash table.mini td{padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+#dash table.mini td:first-child{color:var(--ink2);text-align:left;width:52%}
+#dash table.mini tr:last-child td{border-bottom:0}
+#dash table{width:100%;border-collapse:collapse;font-size:15px}
+#dash th,#dash td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right}
+#dash th:first-child,#dash td:first-child{text-align:left}
+#dash thead th{color:var(--ink3);font-weight:500;font-size:13.5px;border-bottom-color:var(--ink3)}
+#dash tbody tr:hover{background:var(--panel2)}
+#dash td.n{font-family:'Barlow Condensed',system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:17px}
+#dash .flag{color:var(--amber);font-size:13px}
+#dash ul.checks{list-style:none;padding:0;margin:8px 0 0}
+#dash ul.checks li{padding:10px 0;border-bottom:1px solid var(--line);color:var(--ink2);font-size:15px}
+#dash ul.checks li:last-child{border-bottom:0}
+#dash ul.checks b{color:var(--ink);font-weight:600}
+#dash footer{margin-top:54px;padding-top:18px;border-top:1px solid var(--line);color:var(--ink3);font-size:14px}
+@media (max-width:900px){#dash .kpis{grid-template-columns:repeat(2,1fr)}
+#dash .grid2,#dash .grid2b{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:no-preference){#dash .reveal{animation:rise .5s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
+@media (display-mode: standalone), (display-mode: fullscreen){#dash header.top{display:none}
+body{padding-top:env(safe-area-inset-top,0px)}
+#dash nav.tabs{top:env(safe-area-inset-top,0px)}}
+html.app #dash header.top{display:none}
 html.app body{padding-top:env(safe-area-inset-top,0px)}
-html.app nav.tabs{top:env(safe-area-inset-top,0px)}
-nav.tabs .reg-link{margin-left:auto;align-self:center;font:600 15px/1 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;
+html.app #dash nav.tabs{top:env(safe-area-inset-top,0px)}
+#dash nav.tabs .reg-link{margin-left:auto;align-self:center;font:600 15px/1 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;
   text-decoration:none;color:#fff;background:var(--fruit);border-radius:6px;padding:8px 12px;margin-bottom:6px;white-space:nowrap}
-nav.tabs .reg-link:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+#dash nav.tabs .reg-link:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+#dash .alerts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+#dash .al{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--ink3);padding:14px 14px 12px}
+#dash .al-up{border-top-color:var(--frond)}
+#dash .al-down{border-top-color:var(--fruit)}
+#dash .al-flat{border-top-color:var(--amber)}
+#dash .al-k{font-size:13.5px;color:var(--ink2);line-height:1.3}
+#dash .al-v{font-family:'Barlow Condensed',system-ui,sans-serif;font-size:34px;font-weight:600;line-height:1.05;margin-top:6px;font-variant-numeric:tabular-nums}
+#dash .al-v small{font-size:16px;color:var(--ink2);font-weight:400}
+#dash .al-tag{display:inline-block;font:600 13px/1 'Barlow Condensed',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;border-radius:99px;margin-top:8px;background:var(--panel2);color:var(--ink2)}
+#dash .al-up .al-tag{background:rgba(111,169,107,.18);color:var(--frond)}
+#dash .al-down .al-tag{background:rgba(220,79,42,.18);color:var(--fruit)}
+#dash .al-flat .al-tag{background:rgba(240,168,48,.16);color:var(--amber)}
+#dash .al-d{margin:8px 0 0;font-size:14px;color:var(--ink2);line-height:1.4}
+#dash .al-d b{color:var(--ink);font-weight:600}
+#dash .yrow{display:grid;grid-template-columns:44px minmax(0,1fr) 104px;gap:10px;align-items:center;padding:5px 0}
+#dash .yrow .yl{font-family:'Barlow Condensed',system-ui,sans-serif;font-size:16px;color:var(--ink2)}
+#dash .ybar{height:20px;background:var(--panel2);position:relative}
+#dash .ybar i{position:absolute;top:0;bottom:0;left:0;display:block}
+#dash .ybar i.proj{opacity:.3}
+#dash .ybar .avg{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+#dash .yrow .yv{text-align:right;font-family:'Barlow Condensed',system-ui,sans-serif;font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.1}
+#dash .yrow .yv small{display:block;color:var(--ink3);font-size:12.5px}
+#dash .yrow.cur .yl{color:var(--ink);font-weight:600}
+#dash .anote{font-size:14px;color:var(--ink3);margin:10px 0 0;line-height:1.45}
+#dash .anote b{color:var(--ink2);font-weight:600}
+#dash .legend .chip{cursor:pointer}
+#dash table.mini td.n{text-align:right}
+[hidden]{display:none!important}
+#dash.norev .reveal{animation:none!important}
 </style>
 </head>
 <body>
-<div style="background:#DC4F2A;color:#fff;padding:12px 16px;font:600 16px/1.4 'Barlow',sans-serif;text-align:center">
-Este dashboard ya no se actualiza. La versión al día, con registro y alertas, está en
-<a href="https://claude.ai/artifact/E4aq5iydkacVoZKNUWD1D9" style="color:#fff;text-decoration:underline">Palma Balsora en Claude</a>.</div>
+<div id="dash">
 <div class="wrap">
 
 <header class="top reveal">
@@ -287,10 +296,39 @@ Este dashboard ya no se actualiza. La versión al día, con registro y alertas, 
   <button class="tab" data-t="plata"    aria-selected="false">Plata</button>
   <button class="tab" data-t="decision" aria-selected="false">La decisión</button>
   <button class="tab" data-t="datos"    aria-selected="false">Letra chica</button>
-  <a class="reg-link" href="https://claude.ai/artifact/E4aq5iydkacVoZKNUWD1D9" target="_blank" rel="noopener">Ir a la versión nueva</a>
+  <a class="reg-link" href="https://claude.ai/artifact/E4aq5iydkacVoZKNUWD1D9" target="_blank" rel="noopener">+ Registrar</a>
 </nav>
 
 <section data-tab="prod">
+  <h2>Cómo va la producción</h2>
+  <p class="lead" id="alLead"></p>
+  <div class="alerts" id="alCards"></div>
+
+  <div class="panel" style="margin-top:18px">
+    <h3 class="sub">El mismo mes, año por año</h3>
+    <div class="legend" id="alMeses" role="group" aria-label="Elegir mes"></div>
+    <div id="alMes"></div>
+    <p class="anote" id="alMesNote"></p>
+  </div>
+
+  <div class="grid2b" style="margin-top:18px">
+    <div class="panel">
+      <h3 class="sub">Acumulado del año, mes a mes</h3>
+      <div class="legend" id="alAcLeg" role="group" aria-label="Años"></div>
+      <div id="alAcum"></div>
+      <p class="anote" id="alAcNote"></p>
+    </div>
+    <div class="panel">
+      <h3 class="sub">Indicadores del lote por año</h3>
+      <div class="legend" id="alInd" role="group" aria-label="Indicador"></div>
+      <div id="alIndCh"></div>
+      <p class="anote" id="alIndNote"></p>
+    </div>
+  </div>
+</section>
+
+<section data-tab="prod">
+
   <h2>Cosecha mes a mes</h2>
   <p class="lead">Kilos de fruta despachados cada mes. Toque un año para apagarlo o encenderlo.</p>
   <div class="panel">
@@ -304,30 +342,7 @@ Este dashboard ya no se actualiza. La versión al día, con registro y alertas, 
     <div id="chHist"></div>
   </div>
 
-  <div class="panel" style="margin-top:18px">
-    <h3 class="sub">Último despacho registrado</h3>
-    <table class="mini">
-      <tr><td>Fecha</td><td class="n">23 de octubre de 2026</td></tr>
-      <tr><td>Comprador</td><td class="n">Daabon · Extractora El Gran Sinú</td></tr>
-      <tr><td>Tiquete</td><td class="n">2200003805 · 114336</td></tr>
-      <tr><td>Peso bruto</td><td class="n">29.350 kg</td></tr>
-      <tr><td>Tara</td><td class="n">11.770 kg</td></tr>
-      <tr><td><b>Peso pagado</b></td><td class="n"><b>17.580 kg</b></td></tr>
-      <tr><td>Ajuste por calidad del tiquete</td><td class="n">0 kg · 0% verdes, sobremaduros y podridos</td></tr>
-      <tr><td>Racimos</td><td class="n">1.500 · 11,7 kg cada uno</td></tr>
-      <tr><td>Precio</td><td class="n">$698 / kg + $33 / kg de transporte</td></tr>
-      <tr><td><b>Valor de la fruta</b></td><td class="n"><b>$12.270.840</b></td></tr>
-      <tr><td>Bono de transporte</td><td class="n">$580.140</td></tr>
-      <tr><td>Variedad / placa</td><td class="n">DAMI · HFC235</td></tr>
-      <tr><td>Pedido de compra</td><td class="n">4600485366 · pago a 15 días</td></tr>
-    </table>
-  </div>
-  <p class="note"><b>Octubre ya supera a octubre de 2025</b>, que no tuvo despachos: con este viaje el mes va en 17.580 kg.
-  Enero a octubre de 2026 suma <b>1.077 toneladas</b> contra 1.067 del mismo período de 2025, un 1% arriba.
-  Como en los meses anteriores, el ingreso de los gráficos cuenta solo la fruta; el bono de transporte ($33 por kilo) va aparte.</p>
-  <p class="note"><b>La fruta llegó limpia: 0% de sobremaduros</b>, después del 4,41% de septiembre. El precio del pedido de octubre
-  es <b>$698 por kilo</b>, $26 más que los $672 de septiembre y por encima de los $692 de agosto. El pedido cubre hasta 500 toneladas
-  para el mes, así que hay espacio de sobra para los despachos que faltan.</p>
+  <div class="panel" style="margin-top:18px" id="ultDesp"></div>
 </section>
 
 <section data-tab="prod">
@@ -505,15 +520,19 @@ Este dashboard ya no se actualiza. La versión al día, con registro y alertas, 
 
 </div>
 
+</div>
+<div id="reg" hidden></div>
+<script type="application/json" id="baseD">{"meta": {"ha": 70.0, "palmas": 8610, "desde": "2022-01-14", "hasta": "2026-11-24", "viajes": 326, "registros": 760}, "anual": [{"anio": 2022, "kg": 639240.0, "ton": 639.2, "racimos": 81365.0, "ingreso": 605266379.1, "otros": 16200000.0, "egreso": 367348660.0, "precio": 946.8531054064201, "pesoRacimo": 7.856449333251398, "kgHa": 9132.0, "tonHa": 9.132, "kgPalma": 74.2439024390244, "viajes": 63, "edad": 6.5, "parcial": false}, {"anio": 2023, "kg": 719869.0, "ton": 719.9, "racimos": 72434.0, "ingreso": 545395005.4000001, "otros": 61437776.0, "egreso": 151849507.0, "precio": 757.6309097905315, "pesoRacimo": 9.93827484330563, "kgHa": 10283.842857142858, "tonHa": 10.283842857142858, "kgPalma": 83.60847851335656, "viajes": 52, "edad": 7.5, "parcial": false}, {"anio": 2024, "kg": 434550.0, "ton": 434.6, "racimos": 46089.0, "ingreso": 251640410.0, "otros": 0.0, "egreso": 0.0, "precio": 579.0827522724658, "pesoRacimo": 9.428497038338866, "kgHa": 6207.857142857143, "tonHa": 6.207857142857143, "kgPalma": 50.47038327526133, "viajes": 42, "edad": 8.5, "parcial": false}, {"anio": 2025, "kg": 1074499.0, "ton": 1074.5, "racimos": 106860.0, "ingreso": 728799125.0, "otros": 0.0, "egreso": 219493620.0, "precio": 678.2687792171049, "pesoRacimo": 10.055203069436645, "kgHa": 15349.985714285714, "tonHa": 15.349985714285715, "kgPalma": 124.7966318234611, "viajes": 92, "edad": 9.5, "parcial": false}, {"anio": 2026, "kg": 1089280.0, "ton": 1089.3, "racimos": 92095.0, "ingreso": 762725370.0, "otros": 0.0, "egreso": 484540358.0, "precio": 700.2105702849589, "pesoRacimo": 11.827786524784191, "kgHa": 15561.142857142857, "tonHa": 15.561142857142856, "kgPalma": 126.51335656213705, "viajes": 77, "edad": 10.5, "parcial": true}], "mensualKg": {"2022": [7770.0, 36370.0, 106770.0, 103950.0, 145520.0, 74890.0, 56530.0, 13080.0, 22090.0, 22390.0, 17720.0, 32160.0], "2023": [82810.0, 95360.0, 237060.0, 165899.0, 119720.0, 19020.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "2024": [64710.0, 48740.0, 71470.0, 62300.0, 87070.0, 51340.0, 28970.0, 10810.0, 0.0, 0.0, 0.0, 9140.0], "2025": [22660.0, 65450.0, 215740.0, 255660.0, 262960.0, 109049.0, 91540.0, 31540.0, 12080.0, 0.0, 7820.0, 0.0], "2026": [43150.0, 128190.0, 236960.0, 250180.0, 220010.0, 96950.0, 51090.0, 17700.0, 15450.0, 17580.0, 12020.0, null]}, "precioMensual": [{"t": "2022-01", "p": 875.0, "kg": 7770.0}, {"t": "2022-02", "p": 875.0, "kg": 36370.0}, {"t": "2022-03", "p": 956.83, "kg": 106770.0}, {"t": "2022-04", "p": 1046.0, "kg": 103950.0}, {"t": "2022-05", "p": 1012.0, "kg": 145520.0}, {"t": "2022-06", "p": 1012.0, "kg": 74890.0}, {"t": "2022-07", "p": 908.0, "kg": 56530.0}, {"t": "2022-08", "p": 725.0, "kg": 13080.0}, {"t": "2022-09", "p": 725.0, "kg": 22090.0}, {"t": "2022-10", "p": 725.0, "kg": 22390.0}, {"t": "2022-11", "p": 725.0, "kg": 17720.0}, {"t": "2022-12", "p": 833.0, "kg": 32160.0}, {"t": "2023-01", "p": 778.0, "kg": 82810.0}, {"t": "2023-02", "p": 762.2899999999998, "kg": 95360.0}, {"t": "2023-03", "p": 765.0, "kg": 237060.0}, {"t": "2023-04", "p": 749.0, "kg": 165899.0}, {"t": "2023-05", "p": 740.0, "kg": 119720.0}, {"t": "2023-06", "p": 740.0, "kg": 19020.0}, {"t": "2024-01", "p": 564.1106475042498, "kg": 64710.0}, {"t": "2024-02", "p": 580.0, "kg": 48740.0}, {"t": "2024-03", "p": 580.0, "kg": 71470.0}, {"t": "2024-04", "p": 580.0, "kg": 62300.0}, {"t": "2024-05", "p": 589.0, "kg": 87070.0}, {"t": "2024-06", "p": 577.0, "kg": 51340.0}, {"t": "2024-07", "p": 580.0, "kg": 28970.0}, {"t": "2024-08", "p": 580.0, "kg": 10810.0}, {"t": "2024-12", "p": 580.0, "kg": 9140.0}, {"t": "2025-01", "p": 800.0, "kg": 22660.0}, {"t": "2025-02", "p": 800.0, "kg": 65450.0}, {"t": "2025-03", "p": 710.5766200055623, "kg": 215740.0}, {"t": "2025-04", "p": 680.0, "kg": 255660.0}, {"t": "2025-05", "p": 653.7960146029815, "kg": 262960.0}, {"t": "2025-06", "p": 625.0, "kg": 109049.0}, {"t": "2025-07", "p": 625.0, "kg": 91540.0}, {"t": "2025-08", "p": 660.0, "kg": 31540.0}, {"t": "2025-09", "p": 660.0, "kg": 12080.0}, {"t": "2025-11", "p": 650.0, "kg": 7820.0}, {"t": "2026-01", "p": 669.7450753186558, "kg": 43150.0}, {"t": "2026-02", "p": 596.0, "kg": 128190.0}, {"t": "2026-03", "p": 620.0, "kg": 236960.0}, {"t": "2026-04", "p": 731.4228155727876, "kg": 250180.0}, {"t": "2026-05", "p": 771.5529294122995, "kg": 220010.0}, {"t": "2026-06", "p": 787.0078390923156, "kg": 96950.0}, {"t": "2026-07", "p": 747.3223722842043, "kg": 51090.0}, {"t": "2026-08", "p": 692.0, "kg": 17700.0}, {"t": "2026-09", "p": 672.0, "kg": 15450.0}, {"t": "2026-10", "p": 698.0, "kg": 17580.0}, {"t": "2026-11", "p": 698.0, "kg": 12020.0}], "estacionalidad": [7.4, 9.1, 21.5, 19.4, 21.0, 9.1, 6.0, 1.9, 1.1, 0.9, 0.9, 1.8], "egresoCat": [{"cat": "MANO DE OBRA", "v": 355392450.0}, {"cat": "IMPUESTOS", "v": 240698000.0}, {"cat": "TRANSPORTE", "v": 226425538.0}, {"cat": "RETIROS Y DEUDAS", "v": 101700000.0}, {"cat": "VARIOS", "v": 85237500.0}, {"cat": "ADMINISTRACION", "v": 56664000.0}, {"cat": "MAQUINARIA", "v": 47673000.0}, {"cat": "LABORES CULTIVO", "v": 33725000.0}, {"cat": "FERTILIZACION", "v": 30344507.0}, {"cat": "COSECHA", "v": 24952950.0}, {"cat": "COMBUSTIBLE", "v": 20419200.0}], "flujo": [{"t": "2022-01", "i": 6798750.0, "e": 4377000.0}, {"t": "2022-02", "i": 31823750.0, "e": 10238110.0}, {"t": "2022-03", "i": 102160739.10000001, "e": 15649430.0}, {"t": "2022-04", "i": 108731700.0, "e": 24340250.0}, {"t": "2022-05", "i": 147266240.0, "e": 36616320.0}, {"t": "2022-06", "i": 80288680.0, "e": 125573000.0}, {"t": "2022-07", "i": 51329240.0, "e": 57837000.0}, {"t": "2022-08", "i": 15273000.0, "e": 40937000.0}, {"t": "2022-09", "i": 16015250.0, "e": 37275550.0}, {"t": "2022-10", "i": 22142750.0, "e": 9215000.0}, {"t": "2022-11", "i": 12847000.0, "e": 0.0}, {"t": "2022-12", "i": 26789280.0, "e": 5290000.0}, {"t": "2023-01", "i": 64426180.0, "e": 1215000.0}, {"t": "2023-02", "i": 72691974.39999999, "e": 19693000.0}, {"t": "2023-03", "i": 181350900.0, "e": 50047000.0}, {"t": "2023-04", "i": 124258351.0, "e": 56780000.0}, {"t": "2023-05", "i": 88592800.0, "e": 10300000.0}, {"t": "2023-06", "i": 14074800.0, "e": 0.0}, {"t": "2023-07", "i": 20633868.0, "e": 0.0}, {"t": "2023-08", "i": 14475294.0, "e": 10000000.0}, {"t": "2023-09", "i": 10500000.0, "e": 0.0}, {"t": "2023-10", "i": 8000000.0, "e": 0.0}, {"t": "2023-11", "i": 7828614.0, "e": 0.0}, {"t": "2023-12", "i": 0.0, "e": 3814507.0}, {"t": "2024-01", "i": 36503600.0, "e": 0.0}, {"t": "2024-02", "i": 28269200.0, "e": 0.0}, {"t": "2024-03", "i": 41452600.0, "e": 0.0}, {"t": "2024-04", "i": 36134000.0, "e": 0.0}, {"t": "2024-05", "i": 51284230.0, "e": 0.0}, {"t": "2024-06", "i": 29623180.0, "e": 0.0}, {"t": "2024-07", "i": 16802600.0, "e": 0.0}, {"t": "2024-08", "i": 6269800.0, "e": 0.0}, {"t": "2024-12", "i": 5301200.0, "e": 0.0}, {"t": "2025-01", "i": 18128000.0, "e": 0.0}, {"t": "2025-02", "i": 52360000.0, "e": 4000000.0}, {"t": "2025-03", "i": 153299800.0, "e": 52780000.0}, {"t": "2025-04", "i": 173848800.0, "e": 83900620.0}, {"t": "2025-05", "i": 171922200.0, "e": 24813000.0}, {"t": "2025-06", "i": 68155625.0, "e": 10000000.0}, {"t": "2025-07", "i": 57212500.0, "e": 10000000.0}, {"t": "2025-08", "i": 20816400.0, "e": 0.0}, {"t": "2025-09", "i": 7972800.0, "e": 0.0}, {"t": "2025-10", "i": 0.0, "e": 10000000.0}, {"t": "2025-11", "i": 5083000.0, "e": 12000000.0}, {"t": "2025-12", "i": 0.0, "e": 12000000.0}, {"t": "2026-01", "i": 28899500.0, "e": 12000000.0}, {"t": "2026-02", "i": 76401240.0, "e": 28797000.0}, {"t": "2026-03", "i": 146915200.0, "e": 49034400.0}, {"t": "2026-04", "i": 182987360.0, "e": 93550000.0}, {"t": "2026-05", "i": 169749360.0, "e": 126896360.0}, {"t": "2026-06", "i": 76300410.0, "e": 153410998.0}, {"t": "2026-07", "i": 38180700.0, "e": 20851600.0}, {"t": "2026-08", "i": 12248400.0, "e": 0.0}, {"t": "2026-09", "i": 10382400.0, "e": 0.0}, {"t": "2026-10", "i": 12270840.0, "e": 0.0}, {"t": "2026-11", "i": 8389960.0, "e": 0.0}], "fert": [{"anio": 2022, "hoja": 18350000.0, "real": 18300000.0, "fuente": "usuario", "pendiente": 0.0}, {"anio": 2023, "hoja": 4114507.0, "real": 36000000.0, "fuente": "usuario", "pendiente": 0.0}, {"anio": 2024, "hoja": 0.0, "real": 30000000.0, "fuente": "usuario", "pendiente": 0.0}, {"anio": 2025, "hoja": 2880000.0, "real": 50000000.0, "fuente": "usuario", "pendiente": 0.0}, {"anio": 2026, "hoja": 5000000.0, "real": 45000000.0, "fuente": "usuario", "pendiente": 45000000.0}], "fertGap": 148955493.0, "costos": {"porAnio": [{"anio": 2022, "prod": 221148660.0, "adm": 9890000.0, "fuera": 136310000.0, "ajusteFert": 0.0, "ing": 605266379.1, "ton": 639.24, "sinGastos": false, "parcial": false}, {"anio": 2023, "prod": 142235507.0, "adm": 9284000.0, "fuera": 330000.0, "ajusteFert": 0.0, "ing": 545395005.4000001, "ton": 719.869, "sinGastos": false, "parcial": false}, {"anio": 2024, "prod": 30000000.0, "adm": 0.0, "fuera": 0.0, "ajusteFert": 30000000.0, "ing": 251640410.0, "ton": 434.55, "sinGastos": true, "parcial": false}, {"anio": 2025, "prod": 230460620.0, "adm": 18490000.0, "fuera": 17663000.0, "ajusteFert": 47120000.0, "ing": 728799125.0, "ton": 1074.499, "sinGastos": false, "parcial": false}, {"anio": 2026, "prod": 260070358.0, "adm": 19000000.0, "fuera": 245470000.0, "ajusteFert": 40000000.0, "ing": 762725370.0, "ton": 1089.28, "sinGastos": false, "parcial": true}], "detalle": [{"bucket": "Producción", "grupo": "Mano de obra", "v": 355392450.0}, {"bucket": "Fuera del cultivo", "grupo": "Impuestos", "v": 240698000.0}, {"bucket": "Producción", "grupo": "Transporte de fruta", "v": 226425538.0}, {"bucket": "Producción", "grupo": "Fertilización", "v": 147464507.0}, {"bucket": "Fuera del cultivo", "grupo": "Pago de deudas", "v": 79000000.0}, {"bucket": "Administración", "grupo": "Administración", "v": 56664000.0}, {"bucket": "Fuera del cultivo", "grupo": "Varios personales", "v": 51175000.0}, {"bucket": "Producción", "grupo": "Maquinaria", "v": 47673000.0}, {"bucket": "Producción", "grupo": "Labores de cultivo", "v": 36297500.0}, {"bucket": "Producción", "grupo": "Varios de finca", "v": 25290000.0}, {"bucket": "Producción", "grupo": "Cosecha", "v": 24952950.0}, {"bucket": "Fuera del cultivo", "grupo": "Retiros del dueño", "v": 22700000.0}, {"bucket": "Producción", "grupo": "Combustible", "v": 20419200.0}, {"bucket": "Fuera del cultivo", "grupo": "Obra de la casa", "v": 6200000.0}]}, "clima": {"mensual": [{"t": "2022-01", "mm": 10.0, "kg": 7770.0}, {"t": "2022-02", "mm": 9.4, "kg": 36370.0}, {"t": "2022-03", "mm": 19.9, "kg": 106770.0}, {"t": "2022-04", "mm": 87.4, "kg": 103950.0}, {"t": "2022-05", "mm": 221.2, "kg": 145520.0}, {"t": "2022-06", "mm": 186.8, "kg": 74890.0}, {"t": "2022-07", "mm": 192.9, "kg": 56530.0}, {"t": "2022-08", "mm": 221.4, "kg": 13080.0}, {"t": "2022-09", "mm": 231.9, "kg": 22090.0}, {"t": "2022-10", "mm": 274.4, "kg": 22390.0}, {"t": "2022-11", "mm": 193.4, "kg": 17720.0}, {"t": "2022-12", "mm": 92.1, "kg": 32160.0}, {"t": "2023-01", "mm": 6.8, "kg": 82810.0}, {"t": "2023-02", "mm": 6.7, "kg": 95360.0}, {"t": "2023-03", "mm": 10.9, "kg": 237060.0}, {"t": "2023-04", "mm": 54.9, "kg": 165899.0}, {"t": "2023-05", "mm": 141.5, "kg": 119720.0}, {"t": "2023-06", "mm": 115.5, "kg": 19020.0}, {"t": "2023-07", "mm": 121.4, "kg": 0.0}, {"t": "2023-08", "mm": 140.1, "kg": 0.0}, {"t": "2023-09", "mm": 146.2, "kg": 0.0}, {"t": "2023-10", "mm": 175.3, "kg": 0.0}, {"t": "2023-11", "mm": 120.4, "kg": 0.0}, {"t": "2023-12", "mm": 56.8, "kg": 0.0}, {"t": "2024-01", "mm": 7.7, "kg": 64710.0}, {"t": "2024-02", "mm": 4.8, "kg": 48740.0}, {"t": "2024-03", "mm": 10.9, "kg": 71470.0}, {"t": "2024-04", "mm": 55.8, "kg": 62300.0}, {"t": "2024-05", "mm": 135.0, "kg": 87070.0}, {"t": "2024-06", "mm": 112.6, "kg": 51340.0}, {"t": "2024-07", "mm": 119.1, "kg": 28970.0}, {"t": "2024-08", "mm": 136.5, "kg": 10810.0}, {"t": "2024-09", "mm": 144.7, "kg": 0.0}, {"t": "2024-10", "mm": 168.5, "kg": 0.0}, {"t": "2024-11", "mm": 116.1, "kg": 0.0}, {"t": "2024-12", "mm": 55.5, "kg": 9140.0}, {"t": "2025-01", "mm": 8.7, "kg": 22660.0}, {"t": "2025-02", "mm": 7.5, "kg": 65450.0}, {"t": "2025-03", "mm": 17.8, "kg": 215740.0}, {"t": "2025-04", "mm": 74.1, "kg": 255660.0}, {"t": "2025-05", "mm": 188.0, "kg": 262960.0}, {"t": "2025-06", "mm": 157.6, "kg": 109049.0}, {"t": "2025-07", "mm": 165.4, "kg": 91540.0}, {"t": "2025-08", "mm": 191.8, "kg": 31540.0}, {"t": "2025-09", "mm": 197.7, "kg": 12080.0}, {"t": "2025-10", "mm": 232.6, "kg": 0.0}, {"t": "2025-11", "mm": 161.9, "kg": 7820.0}, {"t": "2025-12", "mm": 80.3, "kg": 0.0}, {"t": "2026-01", "mm": null, "kg": 43150.0}, {"t": "2026-02", "mm": null, "kg": 128190.0}, {"t": "2026-03", "mm": null, "kg": 236960.0}, {"t": "2026-04", "mm": null, "kg": 250180.0}, {"t": "2026-05", "mm": null, "kg": 220010.0}, {"t": "2026-06", "mm": null, "kg": 96950.0}, {"t": "2026-07", "mm": null, "kg": 51090.0}, {"t": "2026-08", "mm": null, "kg": 17700.0}], "climaLluvia": [10.157142857142857, 8.214285714285714, 16.085714285714285, 74.52857142857144, 187.77142857142857, 156.64285714285714, 164.20000000000002, 188.6142857142857, 196.82857142857142, 232.3857142857143, 161.79999999999998, 78.3], "climaProd": [44220.0, 74822.0, 173600.0, 167597.8, 167056.0, 70249.8, 45626.0, 14626.0, 8542.5, 5597.5, 6385.0, 10325.0], "anual": [{"anio": 2016, "mm": 1419.2, "def": 515.0, "secos": 3}, {"anio": 2017, "mm": 1430.2, "def": 515.8, "secos": 3}, {"anio": 2018, "mm": 1402.1, "def": 516.9, "secos": 3}, {"anio": 2019, "mm": 1357.0, "def": 525.0, "secos": 3}, {"anio": 2020, "mm": 1756.1, "def": 476.0, "secos": 3}, {"anio": 2021, "mm": 1827.7, "def": 466.0, "secos": 3}, {"anio": 2022, "mm": 1740.8, "def": 481.2, "secos": 3}, {"anio": 2023, "mm": 1096.5, "def": 626.6, "secos": 3}, {"anio": 2024, "mm": 1067.2, "def": 646.0, "secos": 3}, {"anio": 2025, "mm": 1483.4, "def": 511.6, "secos": 3}], "eto": 140.0, "cruce": [{"cosecha": 2023, "tonHa": 10.283842857142858, "mmPrev": 1740.8, "defPrev": 481.2, "fertPrev": 18300000.0, "parcial": false}, {"cosecha": 2024, "tonHa": 6.207857142857143, "mmPrev": 1096.5, "defPrev": 626.6, "fertPrev": 36000000.0, "parcial": false}, {"cosecha": 2025, "tonHa": 15.349985714285715, "mmPrev": 1067.2, "defPrev": 646.0, "fertPrev": 30000000.0, "parcial": false}, {"cosecha": 2026, "tonHa": 14.91757142857143, "mmPrev": 1483.4, "defPrev": 511.6, "fertPrev": 50000000.0, "parcial": true}], "lag": [{"L": 0, "r": -0.3890591767223517}, {"L": 1, "r": -0.7984813476555417}, {"L": 2, "r": -0.9386790847640747}, {"L": 3, "r": -0.7578831655845849}, {"L": 4, "r": -0.33730194452085643}, {"L": 5, "r": 0.2071567381780057}, {"L": 6, "r": 0.5707270718465122}, {"L": 7, "r": 0.7461792043307426}, {"L": 8, "r": 0.7033979006529734}, {"L": 9, "r": 0.5763150124191725}, {"L": 10, "r": 0.38933441150028997}, {"L": 11, "r": 0.028294380319713135}]}, "fertConfirmada": true, "pluvio": [{"t": "2025-07", "mm": 15, "dias": 1, "ideam": 165.4}, {"t": "2025-08", "mm": 382, "dias": 13, "ideam": 191.8}, {"t": "2025-09", "mm": 359, "dias": 9, "ideam": 197.7}, {"t": "2025-10", "mm": 390, "dias": 14, "ideam": 232.6}, {"t": "2025-11", "mm": 400, "dias": 11, "ideam": 161.9}, {"t": "2025-12", "mm": 77, "dias": 6, "ideam": 80.3}, {"t": "2026-01", "mm": 93, "dias": 6, "ideam": null}, {"t": "2026-02", "mm": 212, "dias": 5, "ideam": null}, {"t": "2026-04", "mm": 22, "dias": 2, "ideam": null}, {"t": "2026-05", "mm": 78, "dias": 4, "ideam": null}, {"t": "2026-06", "mm": 174, "dias": 10, "ideam": null}, {"t": "2026-07", "mm": 213, "dias": 5, "ideam": null}, {"t": "2026-08", "mm": 127, "dias": 4, "ideam": null}, {"t": "2026-09", "mm": 183, "dias": 8, "ideam": null}, {"t": "2026-10", "mm": 201, "dias": 7, "ideam": null}, {"t": "2026-11", "mm": 34, "dias": 2, "ideam": null, "parcial": "al 7"}], "sequia": {"normal": 12.816914285714287, "perdidaT": 462.63400000000007, "perdidaP": 233752305.37600005, "palmas": 80, "kgPalma": 124.7966318234611, "palmasP": 5044419.63053194, "margen": 505264}, "lluviaFull": {"2020-01": 14.0, "2020-02": 10.6, "2020-03": 17.7, "2020-04": 88.8, "2020-05": 224.5, "2020-06": 185.6, "2020-07": 195.1, "2020-08": 225.9, "2020-09": 232.7, "2020-10": 275.7, "2020-11": 192.6, "2020-12": 92.9, "2021-01": 13.0, "2021-02": 8.7, "2021-03": 19.8, "2021-04": 93.5, "2021-05": 231.8, "2021-06": 193.6, "2021-07": 205.4, "2021-08": 232.2, "2021-09": 242.4, "2021-10": 287.8, "2021-11": 200.5, "2021-12": 99.0, "2022-01": 10.0, "2022-02": 9.4, "2022-03": 19.9, "2022-04": 87.4, "2022-05": 221.2, "2022-06": 186.8, "2022-07": 192.9, "2022-08": 221.4, "2022-09": 231.9, "2022-10": 274.4, "2022-11": 193.4, "2022-12": 92.1, "2023-01": 6.8, "2023-02": 6.7, "2023-03": 10.9, "2023-04": 54.9, "2023-05": 141.5, "2023-06": 115.5, "2023-07": 121.4, "2023-08": 140.1, "2023-09": 146.2, "2023-10": 175.3, "2023-11": 120.4, "2023-12": 56.8, "2024-01": 7.7, "2024-02": 4.8, "2024-03": 10.9, "2024-04": 55.8, "2024-05": 135.0, "2024-06": 112.6, "2024-07": 119.1, "2024-08": 136.5, "2024-09": 144.7, "2024-10": 168.5, "2024-11": 116.1, "2024-12": 55.5, "2025-01": 8.7, "2025-02": 7.5, "2025-03": 17.8, "2025-04": 74.1, "2025-05": 188.0, "2025-06": 157.6, "2025-07": 165.4, "2025-08": 191.8, "2025-09": 197.7, "2025-10": 232.6, "2025-11": 161.9, "2025-12": 80.3}}</script>
 <script>
-const D = {"meta": {"ha": 70.0, "palmas": 8610, "desde": "2022-01-14", "hasta": "2026-11-24", "viajes": 326, "registros": 760}, "anual": [{"anio": 2022, "kg": 639240.0, "ton": 639.2, "racimos": 81365.0, "ingreso": 605266379.1, "otros": 16200000.0, "egreso": 367348660.0, "precio": 946.8531054064201, "pesoRacimo": 7.856449333251398, "kgHa": 9132.0, "tonHa": 9.132, "kgPalma": 74.2439024390244, "viajes": 63, "edad": 6.5, "parcial": false}, {"anio": 2023, "kg": 719869.0, "ton": 719.9, "racimos": 72434.0, "ingreso": 545395005.4000001, "otros": 61437776.0, "egreso": 151849507.0, "precio": 757.6309097905315, "pesoRacimo": 9.93827484330563, "kgHa": 10283.842857142858, "tonHa": 10.283842857142858, "kgPalma": 83.60847851335656, "viajes": 52, "edad": 7.5, "parcial": false}, {"anio": 2024, "kg": 434550.0, "ton": 434.6, "racimos": 46089.0, "ingreso": 251640410.0, "otros": 0.0, "egreso": 0.0, "precio": 579.0827522724658, "pesoRacimo": 9.428497038338866, "kgHa": 6207.857142857143, "tonHa": 6.207857142857143, "kgPalma": 50.47038327526133, "viajes": 42, "edad": 8.5, "parcial": false}, {"anio": 2025, "kg": 1074499.0, "ton": 1074.5, "racimos": 106860.0, "ingreso": 728799125.0, "otros": 0.0, "egreso": 219493620.0, "precio": 678.2687792171049, "pesoRacimo": 10.055203069436645, "kgHa": 15349.985714285714, "tonHa": 15.349985714285715, "kgPalma": 124.7966318234611, "viajes": 92, "edad": 9.5, "parcial": false}, {"anio": 2026, "kg": 1089280.0, "ton": 1089.3, "racimos": 92095.0, "ingreso": 762725370.0, "otros": 0.0, "egreso": 484540358.0, "precio": 700.2105702849589, "pesoRacimo": 11.827786524784191, "kgHa": 15561.142857142857, "tonHa": 15.561142857142856, "kgPalma": 126.51335656213705, "viajes": 77, "edad": 10.5, "parcial": true}], "mensualKg": {"2022": [7770.0, 36370.0, 106770.0, 103950.0, 145520.0, 74890.0, 56530.0, 13080.0, 22090.0, 22390.0, 17720.0, 32160.0], "2023": [82810.0, 95360.0, 237060.0, 165899.0, 119720.0, 19020.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "2024": [64710.0, 48740.0, 71470.0, 62300.0, 87070.0, 51340.0, 28970.0, 10810.0, 0.0, 0.0, 0.0, 9140.0], "2025": [22660.0, 65450.0, 215740.0, 255660.0, 262960.0, 109049.0, 91540.0, 31540.0, 12080.0, 0.0, 7820.0, 0.0], "2026": [43150.0, 128190.0, 236960.0, 250180.0, 220010.0, 96950.0, 51090.0, 17700.0, 15450.0, 17580.0, 12020.0, null]}, "precioMensual": [{"t": "2022-01", "p": 875.0, "kg": 7770.0}, {"t": "2022-02", "p": 875.0, "kg": 36370.0}, {"t": "2022-03", "p": 956.83, "kg": 106770.0}, {"t": "2022-04", "p": 1046.0, "kg": 103950.0}, {"t": "2022-05", "p": 1012.0, "kg": 145520.0}, {"t": "2022-06", "p": 1012.0, "kg": 74890.0}, {"t": "2022-07", "p": 908.0, "kg": 56530.0}, {"t": "2022-08", "p": 725.0, "kg": 13080.0}, {"t": "2022-09", "p": 725.0, "kg": 22090.0}, {"t": "2022-10", "p": 725.0, "kg": 22390.0}, {"t": "2022-11", "p": 725.0, "kg": 17720.0}, {"t": "2022-12", "p": 833.0, "kg": 32160.0}, {"t": "2023-01", "p": 778.0, "kg": 82810.0}, {"t": "2023-02", "p": 762.2899999999998, "kg": 95360.0}, {"t": "2023-03", "p": 765.0, "kg": 237060.0}, {"t": "2023-04", "p": 749.0, "kg": 165899.0}, {"t": "2023-05", "p": 740.0, "kg": 119720.0}, {"t": "2023-06", "p": 740.0, "kg": 19020.0}, {"t": "2024-01", "p": 564.1106475042498, "kg": 64710.0}, {"t": "2024-02", "p": 580.0, "kg": 48740.0}, {"t": "2024-03", "p": 580.0, "kg": 71470.0}, {"t": "2024-04", "p": 580.0, "kg": 62300.0}, {"t": "2024-05", "p": 589.0, "kg": 87070.0}, {"t": "2024-06", "p": 577.0, "kg": 51340.0}, {"t": "2024-07", "p": 580.0, "kg": 28970.0}, {"t": "2024-08", "p": 580.0, "kg": 10810.0}, {"t": "2024-12", "p": 580.0, "kg": 9140.0}, {"t": "2025-01", "p": 800.0, "kg": 22660.0}, {"t": "2025-02", "p": 800.0, "kg": 65450.0}, {"t": "2025-03", "p": 710.5766200055623, "kg": 215740.0}, {"t": "2025-04", "p": 680.0, "kg": 255660.0}, {"t": "2025-05", "p": 653.7960146029815, "kg": 262960.0}, {"t": "2025-06", "p": 625.0, "kg": 109049.0}, {"t": "2025-07", "p": 625.0, "kg": 91540.0}, {"t": "2025-08", "p": 660.0, "kg": 31540.0}, {"t": "2025-09", "p": 660.0, "kg": 12080.0}, {"t": "2025-11", "p": 650.0, "kg": 7820.0}, {"t": "2026-01", "p": 669.7450753186558, "kg": 43150.0}, {"t": "2026-02", "p": 596.0, "kg": 128190.0}, {"t": "2026-03", "p": 620.0, "kg": 236960.0}, {"t": "2026-04", "p": 731.4228155727876, "kg": 250180.0}, {"t": "2026-05", "p": 771.5529294122995, "kg": 220010.0}, {"t": "2026-06", "p": 787.0078390923156, "kg": 96950.0}, {"t": "2026-07", "p": 747.3223722842043, "kg": 51090.0}, {"t": "2026-08", "p": 692.0, "kg": 17700.0}, {"t": "2026-09", "p": 672.0, "kg": 15450.0}, {"t": "2026-10", "p": 698.0, "kg": 17580.0}, {"t": "2026-11", "p": 698.0, "kg": 12020.0}], "estacionalidad": [7.4, 9.1, 21.5, 19.4, 21.0, 9.1, 6.0, 1.9, 1.1, 0.9, 0.9, 1.8], "egresoCat": [{"cat": "MANO DE OBRA", "v": 355392450.0}, {"cat": "IMPUESTOS", "v": 240698000.0}, {"cat": "TRANSPORTE", "v": 226425538.0}, {"cat": "RETIROS Y DEUDAS", "v": 101700000.0}, {"cat": "VARIOS", "v": 85237500.0}, {"cat": "ADMINISTRACION", "v": 56664000.0}, {"cat": "MAQUINARIA", "v": 47673000.0}, {"cat": "LABORES CULTIVO", "v": 33725000.0}, {"cat": "FERTILIZACION", "v": 30344507.0}, {"cat": "COSECHA", "v": 24952950.0}, {"cat": "COMBUSTIBLE", "v": 20419200.0}], "flujo": [{"t": "2022-01", "i": 6798750.0, "e": 4377000.0}, {"t": "2022-02", "i": 31823750.0, "e": 10238110.0}, {"t": "2022-03", "i": 102160739.10000001, "e": 15649430.0}, {"t": "2022-04", "i": 108731700.0, "e": 24340250.0}, {"t": "2022-05", "i": 147266240.0, "e": 36616320.0}, {"t": "2022-06", "i": 80288680.0, "e": 125573000.0}, {"t": "2022-07", "i": 51329240.0, "e": 57837000.0}, {"t": "2022-08", "i": 15273000.0, "e": 40937000.0}, {"t": "2022-09", "i": 16015250.0, "e": 37275550.0}, {"t": "2022-10", "i": 22142750.0, "e": 9215000.0}, {"t": "2022-11", "i": 12847000.0, "e": 0.0}, {"t": "2022-12", "i": 26789280.0, "e": 5290000.0}, {"t": "2023-01", "i": 64426180.0, "e": 1215000.0}, {"t": "2023-02", "i": 72691974.39999999, "e": 19693000.0}, {"t": "2023-03", "i": 181350900.0, "e": 50047000.0}, {"t": "2023-04", "i": 124258351.0, "e": 56780000.0}, {"t": "2023-05", "i": 88592800.0, "e": 10300000.0}, {"t": "2023-06", "i": 14074800.0, "e": 0.0}, {"t": "2023-07", "i": 20633868.0, "e": 0.0}, {"t": "2023-08", "i": 14475294.0, "e": 10000000.0}, {"t": "2023-09", "i": 10500000.0, "e": 0.0}, {"t": "2023-10", "i": 8000000.0, "e": 0.0}, {"t": "2023-11", "i": 7828614.0, "e": 0.0}, {"t": "2023-12", "i": 0.0, "e": 3814507.0}, {"t": "2024-01", "i": 36503600.0, "e": 0.0}, {"t": "2024-02", "i": 28269200.0, "e": 0.0}, {"t": "2024-03", "i": 41452600.0, "e": 0.0}, {"t": "2024-04", "i": 36134000.0, "e": 0.0}, {"t": "2024-05", "i": 51284230.0, "e": 0.0}, {"t": "2024-06", "i": 29623180.0, "e": 0.0}, {"t": "2024-07", "i": 16802600.0, "e": 0.0}, {"t": "2024-08", "i": 6269800.0, "e": 0.0}, {"t": "2024-12", "i": 5301200.0, "e": 0.0}, {"t": "2025-01", "i": 18128000.0, "e": 0.0}, {"t": "2025-02", "i": 52360000.0, "e": 4000000.0}, {"t": "2025-03", "i": 153299800.0, "e": 52780000.0}, {"t": "2025-04", "i": 173848800.0, "e": 83900620.0}, {"t": "2025-05", "i": 171922200.0, "e": 24813000.0}, {"t": "2025-06", "i": 68155625.0, "e": 10000000.0}, {"t": "2025-07", "i": 57212500.0, "e": 10000000.0}, {"t": "2025-08", "i": 20816400.0, "e": 0.0}, {"t": "2025-09", "i": 7972800.0, "e": 0.0}, {"t": "2025-10", "i": 0.0, "e": 10000000.0}, {"t": "2025-11", "i": 5083000.0, "e": 12000000.0}, {"t": "2025-12", "i": 0.0, "e": 12000000.0}, {"t": "2026-01", "i": 28899500.0, "e": 12000000.0}, {"t": "2026-02", "i": 76401240.0, "e": 28797000.0}, {"t": "2026-03", "i": 146915200.0, "e": 49034400.0}, {"t": "2026-04", "i": 182987360.0, "e": 93550000.0}, {"t": "2026-05", "i": 169749360.0, "e": 126896360.0}, {"t": "2026-06", "i": 76300410.0, "e": 153410998.0}, {"t": "2026-07", "i": 38180700.0, "e": 20851600.0}, {"t": "2026-08", "i": 12248400.0, "e": 0.0}, {"t": "2026-09", "i": 10382400.0, "e": 0.0}, {"t": "2026-10", "i": 12270840.0, "e": 0.0}, {"t": "2026-11", "i": 8389960.0, "e": 0.0}], "fert": [{"anio": 2022, "hoja": 18350000.0, "real": 18300000.0, "fuente": "usuario", "pendiente": 0.0}, {"anio": 2023, "hoja": 4114507.0, "real": 36000000.0, "fuente": "usuario", "pendiente": 0.0}, {"anio": 2024, "hoja": 0.0, "real": 30000000.0, "fuente": "usuario", "pendiente": 0.0}, {"anio": 2025, "hoja": 2880000.0, "real": 50000000.0, "fuente": "usuario", "pendiente": 0.0}, {"anio": 2026, "hoja": 5000000.0, "real": 45000000.0, "fuente": "usuario", "pendiente": 45000000.0}], "fertGap": 148955493.0, "costos": {"porAnio": [{"anio": 2022, "prod": 221148660.0, "adm": 9890000.0, "fuera": 136310000.0, "ajusteFert": 0.0, "ing": 605266379.1, "ton": 639.24, "sinGastos": false, "parcial": false}, {"anio": 2023, "prod": 142235507.0, "adm": 9284000.0, "fuera": 330000.0, "ajusteFert": 0.0, "ing": 545395005.4000001, "ton": 719.869, "sinGastos": false, "parcial": false}, {"anio": 2024, "prod": 30000000.0, "adm": 0.0, "fuera": 0.0, "ajusteFert": 30000000.0, "ing": 251640410.0, "ton": 434.55, "sinGastos": true, "parcial": false}, {"anio": 2025, "prod": 230460620.0, "adm": 18490000.0, "fuera": 17663000.0, "ajusteFert": 47120000.0, "ing": 728799125.0, "ton": 1074.499, "sinGastos": false, "parcial": false}, {"anio": 2026, "prod": 260070358.0, "adm": 19000000.0, "fuera": 245470000.0, "ajusteFert": 40000000.0, "ing": 762725370.0, "ton": 1089.28, "sinGastos": false, "parcial": true}], "detalle": [{"bucket": "Producción", "grupo": "Mano de obra", "v": 355392450.0}, {"bucket": "Fuera del cultivo", "grupo": "Impuestos", "v": 240698000.0}, {"bucket": "Producción", "grupo": "Transporte de fruta", "v": 226425538.0}, {"bucket": "Producción", "grupo": "Fertilización", "v": 147464507.0}, {"bucket": "Fuera del cultivo", "grupo": "Pago de deudas", "v": 79000000.0}, {"bucket": "Administración", "grupo": "Administración", "v": 56664000.0}, {"bucket": "Fuera del cultivo", "grupo": "Varios personales", "v": 51175000.0}, {"bucket": "Producción", "grupo": "Maquinaria", "v": 47673000.0}, {"bucket": "Producción", "grupo": "Labores de cultivo", "v": 36297500.0}, {"bucket": "Producción", "grupo": "Varios de finca", "v": 25290000.0}, {"bucket": "Producción", "grupo": "Cosecha", "v": 24952950.0}, {"bucket": "Fuera del cultivo", "grupo": "Retiros del dueño", "v": 22700000.0}, {"bucket": "Producción", "grupo": "Combustible", "v": 20419200.0}, {"bucket": "Fuera del cultivo", "grupo": "Obra de la casa", "v": 6200000.0}]}, "clima": {"mensual": [{"t": "2022-01", "mm": 10.0, "kg": 7770.0}, {"t": "2022-02", "mm": 9.4, "kg": 36370.0}, {"t": "2022-03", "mm": 19.9, "kg": 106770.0}, {"t": "2022-04", "mm": 87.4, "kg": 103950.0}, {"t": "2022-05", "mm": 221.2, "kg": 145520.0}, {"t": "2022-06", "mm": 186.8, "kg": 74890.0}, {"t": "2022-07", "mm": 192.9, "kg": 56530.0}, {"t": "2022-08", "mm": 221.4, "kg": 13080.0}, {"t": "2022-09", "mm": 231.9, "kg": 22090.0}, {"t": "2022-10", "mm": 274.4, "kg": 22390.0}, {"t": "2022-11", "mm": 193.4, "kg": 17720.0}, {"t": "2022-12", "mm": 92.1, "kg": 32160.0}, {"t": "2023-01", "mm": 6.8, "kg": 82810.0}, {"t": "2023-02", "mm": 6.7, "kg": 95360.0}, {"t": "2023-03", "mm": 10.9, "kg": 237060.0}, {"t": "2023-04", "mm": 54.9, "kg": 165899.0}, {"t": "2023-05", "mm": 141.5, "kg": 119720.0}, {"t": "2023-06", "mm": 115.5, "kg": 19020.0}, {"t": "2023-07", "mm": 121.4, "kg": 0.0}, {"t": "2023-08", "mm": 140.1, "kg": 0.0}, {"t": "2023-09", "mm": 146.2, "kg": 0.0}, {"t": "2023-10", "mm": 175.3, "kg": 0.0}, {"t": "2023-11", "mm": 120.4, "kg": 0.0}, {"t": "2023-12", "mm": 56.8, "kg": 0.0}, {"t": "2024-01", "mm": 7.7, "kg": 64710.0}, {"t": "2024-02", "mm": 4.8, "kg": 48740.0}, {"t": "2024-03", "mm": 10.9, "kg": 71470.0}, {"t": "2024-04", "mm": 55.8, "kg": 62300.0}, {"t": "2024-05", "mm": 135.0, "kg": 87070.0}, {"t": "2024-06", "mm": 112.6, "kg": 51340.0}, {"t": "2024-07", "mm": 119.1, "kg": 28970.0}, {"t": "2024-08", "mm": 136.5, "kg": 10810.0}, {"t": "2024-09", "mm": 144.7, "kg": 0.0}, {"t": "2024-10", "mm": 168.5, "kg": 0.0}, {"t": "2024-11", "mm": 116.1, "kg": 0.0}, {"t": "2024-12", "mm": 55.5, "kg": 9140.0}, {"t": "2025-01", "mm": 8.7, "kg": 22660.0}, {"t": "2025-02", "mm": 7.5, "kg": 65450.0}, {"t": "2025-03", "mm": 17.8, "kg": 215740.0}, {"t": "2025-04", "mm": 74.1, "kg": 255660.0}, {"t": "2025-05", "mm": 188.0, "kg": 262960.0}, {"t": "2025-06", "mm": 157.6, "kg": 109049.0}, {"t": "2025-07", "mm": 165.4, "kg": 91540.0}, {"t": "2025-08", "mm": 191.8, "kg": 31540.0}, {"t": "2025-09", "mm": 197.7, "kg": 12080.0}, {"t": "2025-10", "mm": 232.6, "kg": 0.0}, {"t": "2025-11", "mm": 161.9, "kg": 7820.0}, {"t": "2025-12", "mm": 80.3, "kg": 0.0}, {"t": "2026-01", "mm": null, "kg": 43150.0}, {"t": "2026-02", "mm": null, "kg": 128190.0}, {"t": "2026-03", "mm": null, "kg": 236960.0}, {"t": "2026-04", "mm": null, "kg": 250180.0}, {"t": "2026-05", "mm": null, "kg": 220010.0}, {"t": "2026-06", "mm": null, "kg": 96950.0}, {"t": "2026-07", "mm": null, "kg": 51090.0}, {"t": "2026-08", "mm": null, "kg": 17700.0}], "climaLluvia": [10.157142857142857, 8.214285714285714, 16.085714285714285, 74.52857142857144, 187.77142857142857, 156.64285714285714, 164.20000000000002, 188.6142857142857, 196.82857142857142, 232.3857142857143, 161.79999999999998, 78.3], "climaProd": [44220.0, 74822.0, 173600.0, 167597.8, 167056.0, 70249.8, 45626.0, 14626.0, 8542.5, 5597.5, 6385.0, 10325.0], "anual": [{"anio": 2016, "mm": 1419.2, "def": 515.0, "secos": 3}, {"anio": 2017, "mm": 1430.2, "def": 515.8, "secos": 3}, {"anio": 2018, "mm": 1402.1, "def": 516.9, "secos": 3}, {"anio": 2019, "mm": 1357.0, "def": 525.0, "secos": 3}, {"anio": 2020, "mm": 1756.1, "def": 476.0, "secos": 3}, {"anio": 2021, "mm": 1827.7, "def": 466.0, "secos": 3}, {"anio": 2022, "mm": 1740.8, "def": 481.2, "secos": 3}, {"anio": 2023, "mm": 1096.5, "def": 626.6, "secos": 3}, {"anio": 2024, "mm": 1067.2, "def": 646.0, "secos": 3}, {"anio": 2025, "mm": 1483.4, "def": 511.6, "secos": 3}], "eto": 140.0, "cruce": [{"cosecha": 2023, "tonHa": 10.283842857142858, "mmPrev": 1740.8, "defPrev": 481.2, "fertPrev": 18300000.0, "parcial": false}, {"cosecha": 2024, "tonHa": 6.207857142857143, "mmPrev": 1096.5, "defPrev": 626.6, "fertPrev": 36000000.0, "parcial": false}, {"cosecha": 2025, "tonHa": 15.349985714285715, "mmPrev": 1067.2, "defPrev": 646.0, "fertPrev": 30000000.0, "parcial": false}, {"cosecha": 2026, "tonHa": 14.91757142857143, "mmPrev": 1483.4, "defPrev": 511.6, "fertPrev": 50000000.0, "parcial": true}], "lag": [{"L": 0, "r": -0.3890591767223517}, {"L": 1, "r": -0.7984813476555417}, {"L": 2, "r": -0.9386790847640747}, {"L": 3, "r": -0.7578831655845849}, {"L": 4, "r": -0.33730194452085643}, {"L": 5, "r": 0.2071567381780057}, {"L": 6, "r": 0.5707270718465122}, {"L": 7, "r": 0.7461792043307426}, {"L": 8, "r": 0.7033979006529734}, {"L": 9, "r": 0.5763150124191725}, {"L": 10, "r": 0.38933441150028997}, {"L": 11, "r": 0.028294380319713135}]}, "fertConfirmada": true, "pluvio": [{"t": "2025-07", "mm": 15, "dias": 1, "ideam": 165.4}, {"t": "2025-08", "mm": 382, "dias": 13, "ideam": 191.8}, {"t": "2025-09", "mm": 359, "dias": 9, "ideam": 197.7}, {"t": "2025-10", "mm": 390, "dias": 14, "ideam": 232.6}, {"t": "2025-11", "mm": 400, "dias": 11, "ideam": 161.9}, {"t": "2025-12", "mm": 77, "dias": 6, "ideam": 80.3}, {"t": "2026-01", "mm": 93, "dias": 6, "ideam": null}, {"t": "2026-02", "mm": 212, "dias": 5, "ideam": null}, {"t": "2026-04", "mm": 22, "dias": 2, "ideam": null}, {"t": "2026-05", "mm": 78, "dias": 4, "ideam": null}, {"t": "2026-06", "mm": 174, "dias": 10, "ideam": null}, {"t": "2026-07", "mm": 213, "dias": 5, "ideam": null}, {"t": "2026-08", "mm": 127, "dias": 4, "ideam": null}, {"t": "2026-09", "mm": 183, "dias": 8, "ideam": null}, {"t": "2026-10", "mm": 201, "dias": 7, "ideam": null}, {"t": "2026-11", "mm": 34, "dias": 2, "ideam": null, "parcial": "al 7"}], "sequia": {"normal": 12.816914285714287, "perdidaT": 462.63400000000007, "perdidaP": 233752305.37600005, "palmas": 80, "kgPalma": 124.7966318234611, "palmasP": 5044419.63053194, "margen": 505264}, "lluviaFull": {"2020-01": 14.0, "2020-02": 10.6, "2020-03": 17.7, "2020-04": 88.8, "2020-05": 224.5, "2020-06": 185.6, "2020-07": 195.1, "2020-08": 225.9, "2020-09": 232.7, "2020-10": 275.7, "2020-11": 192.6, "2020-12": 92.9, "2021-01": 13.0, "2021-02": 8.7, "2021-03": 19.8, "2021-04": 93.5, "2021-05": 231.8, "2021-06": 193.6, "2021-07": 205.4, "2021-08": 232.2, "2021-09": 242.4, "2021-10": 287.8, "2021-11": 200.5, "2021-12": 99.0, "2022-01": 10.0, "2022-02": 9.4, "2022-03": 19.9, "2022-04": 87.4, "2022-05": 221.2, "2022-06": 186.8, "2022-07": 192.9, "2022-08": 221.4, "2022-09": 231.9, "2022-10": 274.4, "2022-11": 193.4, "2022-12": 92.1, "2023-01": 6.8, "2023-02": 6.7, "2023-03": 10.9, "2023-04": 54.9, "2023-05": 141.5, "2023-06": 115.5, "2023-07": 121.4, "2023-08": 140.1, "2023-09": 146.2, "2023-10": 175.3, "2023-11": 120.4, "2023-12": 56.8, "2024-01": 7.7, "2024-02": 4.8, "2024-03": 10.9, "2024-04": 55.8, "2024-05": 135.0, "2024-06": 112.6, "2024-07": 119.1, "2024-08": 136.5, "2024-09": 144.7, "2024-10": 168.5, "2024-11": 116.1, "2024-12": 55.5, "2025-01": 8.7, "2025-02": 7.5, "2025-03": 17.8, "2025-04": 74.1, "2025-05": 188.0, "2025-06": 157.6, "2025-07": 165.4, "2025-08": 191.8, "2025-09": 197.7, "2025-10": 232.6, "2025-11": 161.9, "2025-12": 80.3}};
+window.__dash=function(D){
+
 
 /* ---------- helpers ---------- */
 const MES = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
 const nf = (v,d=0)=>v.toLocaleString('es-CO',{minimumFractionDigits:d,maximumFractionDigits:d});
 const money = v => '$'+nf(Math.round(v));
 const mill = v => '$'+nf(v/1e6,0)+' M';
-const YC = {2022:'var(--y22)',2023:'var(--y23)',2024:'var(--y24)',2025:'var(--y25)',2026:'var(--y26)'};
+const YC = {2022:'var(--y22)',2023:'var(--y23)',2024:'var(--y24)',2025:'var(--y25)',2026:'var(--y26)',2027:'var(--y27)',2028:'var(--y22)'};
 const el = (t,a={},kids=[])=>{const n=document.createElementNS('http://www.w3.org/2000/svg',t);
   for(const k in a) n.setAttribute(k,a[k]); kids.forEach(c=>n.appendChild(c)); return n;};
 const svg = (w,h)=>el('svg',{viewBox:`0 0 ${w} ${h}`,role:'img'});
@@ -534,7 +553,7 @@ const tot = A.reduce((a,r)=>({kg:a.kg+r.kg,rac:a.rac+r.racimos,ing:a.ing+r.ingre
   eg:a.eg+r.egreso,viajes:a.viajes+r.viajes}),{kg:0,rac:0,ing:0,eg:0,viajes:0});
 const best = A.reduce((a,b)=>b.kg>a.kg?b:a);
 const kpis=[
-  ['Fruta vendida', nf(tot.kg/1000,0), ' t', 'entre enero de 2022 y octubre de 2026'],
+  ['Fruta vendida', nf(tot.kg/1000,0), ' t', 'entre enero de 2022 y '+['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][+D.meta.hasta.slice(5,7)-1]+' de '+D.meta.hasta.slice(0,4)],
   ['Ingresos', nf(tot.ing/1e6,0), ' M', 'pesos facturados, fruta y otros'],
   ['Egresos', nf(tot.eg/1e6,0), ' M', 'lo que alcanzó a registrarse'],
   ['Utilidad', nf((tot.ing-tot.eg)/1e6,0), ' M', 'con 2024 sin gastos anotados'],
@@ -551,7 +570,7 @@ document.getElementById('kpinote').innerHTML =
   `El cultivo despachó <b>${nf(tot.rac)}</b> racimos en total, con un peso medio de <b>${nf(tot.kg/tot.rac,1).replace('.',',')} kg</b>.`;
 
 /* ---------- 1. mensual por año ---------- */
-const years=[2022,2023,2024,2025,2026];
+const years=Object.keys(D.mensualKg).map(Number).sort((a,b)=>a-b);
 const on = new Set(years);
 function chMes(){
   const W=900,H=380,P={l:58,r:16,t:14,b:34};
@@ -1568,10 +1587,205 @@ function drawVentanas(){
 function drawAll(){drawBalance();drawVentanas();}
 capChips('legCap'); capChips('legCap2'); drawAll();
 
+/* ---------- cómo va la producción: alertas y tendencias ---------- */
+(function(){
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const MN = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  const HA = D.meta.ha;
+  const ys = years, cy = ys[ys.length-1];
+  const val = (y,m) => { const v = (D.mensualKg[y]||[])[m]; return v > 0 ? v : null; };
+  const ytd = (y,m) => { let s = 0, ok = false; for (let i = 0; i <= m; i++){ const v = val(y,i); if (v){ s += v; ok = true; } } return ok ? s : null; };
+  const t1 = v => nf(v/1000, v < 100000 ? 1 : 0) + ' t';
+  const pct = (a,b) => (a != null && b > 0) ? (a-b)/b*100 : null;
+  const fP = p => p == null ? '—' : (p > 0 ? '+' : '') + nf(p,0) + '%';
+  const st = (p,th) => p == null ? 'na' : p >= th ? 'up' : p <= -th ? 'down' : 'flat';
+  const LBL = {up:'Mejorando', down:'Bajando', flat:'Estable', na:'Sin comparación'};
+  const avg = a => { const b = a.filter(v => v != null); return b.length ? b.reduce((s,v)=>s+v,0)/b.length : null; };
+
+  const hy = +D.meta.hasta.slice(0,4), hm = +D.meta.hasta.slice(5,7)-1;
+  const now = new Date(), closed = now.getFullYear()*12+now.getMonth() > hy*12+hm;
+  let cY = hy, cM = closed ? hm : hm-1; if (cM < 0){ cY--; cM = 11; }
+
+  /* ----- tarjetas ----- */
+  const cards = [];
+  const card = (k, v, s, p, d) => cards.push(`<div class="al al-${s}"><div class="al-k">${k}</div><div class="al-v">${v}</div><span class="al-tag">${LBL[s]}${p!=null?' · '+fP(p):''}</span><p class="al-d">${d}</p></div>`);
+
+  // 1. último mes cerrado
+  { const v = val(cY,cM), ly = val(cY-1,cM);
+    const prev = ys.filter(y => y < cY).map(y => val(y,cM)), av = avg(prev);
+    const p = pct(v, av ?? ly);
+    const best = Math.max(...ys.map(y => val(y,cM) || 0));
+    card(`${MN[cM][0].toUpperCase()+MN[cM].slice(1)} ${cY} contra otros años`, v ? t1(v) : 'Sin despachos', st(p,10), p,
+      `${ly ? `En ${MN[cM]} de ${cY-1} fueron <b>${t1(ly)}</b>` : `En ${MN[cM]} de ${cY-1} no hubo despachos`}${av ? `; el promedio de los años con registro es ${t1(av)}` : ''}.${v && v >= best ? ' <b>Es el mejor ' + MN[cM] + ' registrado.</b>' : ''}`); }
+
+  // 2. acumulado del año
+  { const a = ytd(cY,cM), b = ytd(cY-1,cM), p = pct(a,b);
+    card(`Enero a ${MN[cM]} de ${cY}`, a ? t1(a) : '—', st(p,5), p,
+      b ? `Mismo periodo de ${cY-1}: <b>${t1(b)}</b>. ${ys.filter(y=>y<cY-1).map(y=>{const x=ytd(y,cM);return x?`${y}: ${t1(x)}`:''}).filter(Boolean).join(' · ')}` : 'No hay datos del año anterior para comparar.'); }
+
+  // 3. productividad del lote
+  { const a = ytd(cY,cM), est = D.estacionalidad.slice(0,cM+1).reduce((s,v)=>s+v,0)/100;
+    const proj = a && est > .2 ? a/est/HA/1000 : null;
+    const prevA = D.anual.find(x => x.anio === cY-1), pv = prevA ? prevA.tonHa : null;
+    const full = cM === 11;
+    const tha = a ? a/HA/1000 : null;
+    const p = pct(full ? tha : proj, pv);
+    card(full ? `Productividad ${cY}` : `Productividad: ${cY} va camino a`, (full ? tha : proj) ? nf(full ? tha : proj,1) + ' <small>t/ha</small>' : '—', st(p,5), p,
+      `${full ? '' : `Lleva <b>${nf(tha||0,1)} t/ha</b> a ${MN[cM]}; la proyección usa la curva normal de cosecha del lote. `}${pv ? `${cY-1} cerró en <b>${nf(pv,1)} t/ha</b>.` : ''}`); }
+
+  // 4. peso del racimo
+  { const keys = Object.keys(D.racMes || {}).sort().slice(-3);
+    const kg = keys.reduce((s,k)=>s+D.racMes[k].kg,0), rac = keys.reduce((s,k)=>s+D.racMes[k].rac,0);
+    const prevA = D.anual.find(x => x.anio === cY-1), ref = prevA ? prevA.pesoRacimo : null;
+    let v, k, d;
+    if (rac > 0){
+      v = kg/rac; k = `Peso del racimo · últimos ${keys.length} ${keys.length>1?'meses':'mes'}`;
+      d = keys.map(t => `${MES[+t.slice(5)-1]}: <b>${nf(D.racMes[t].kg/D.racMes[t].rac,1)} kg</b>`).join(' · ') + (ref ? `. Promedio de ${cY-1}: ${nf(ref,1)} kg.` : '');
+      const recs = (window.__recs||[]).filter(r => r.tipo==='despacho' && keys.includes((r.fecha||'').slice(0,7)) && +r.racimos > 0);
+      if (recs.length && recs.every(r => +r.racimos % 50 === 0)) d += ' Ojo: los racimos de estos despachos vienen en números redondos; si se cuentan exactos la alerta es más confiable.';
+    } else {
+      const a = D.anual.find(x => x.anio === cY); v = a ? a.pesoRacimo : null; k = `Peso del racimo ${cY}`;
+      d = ref ? `En ${cY-1} fue ${nf(ref,1)} kg.` : '';
+    }
+    const p = pct(v, ref);
+    card(k, v ? nf(v,1) + ' <small>kg</small>' : '—', st(p,5), p, d); }
+
+  // 5. mes en curso
+  if (!closed){
+    const v = val(hy,hm), av = avg(ys.filter(y=>y<hy).map(y=>val(y,hm)));
+    card(`${MN[hm][0].toUpperCase()+MN[hm].slice(1)} ${hy} · mes en curso`, v ? t1(v) : '—', 'na', null,
+      `Último despacho el ${+D.meta.hasta.slice(8)} de ${MN[hm]}.${av ? ` Un ${MN[hm]} promedio cierra en ${t1(av)}.` : ''}`);
+  }
+  $('alCards').innerHTML = cards.join('');
+  const ups = cards.filter(c=>c.includes('al-up')).length, downs = cards.filter(c=>c.includes('al-down')).length;
+  $('alLead').textContent = `Datos hasta el ${+D.meta.hasta.slice(8)} de ${MN[hm]} de ${hy}. ` +
+    (downs ? `${downs} ${downs>1?'indicadores vienen':'indicador viene'} bajando` : 'Ningún indicador viene bajando') +
+    (ups ? ` y ${ups} mejorando` : '') + '. Verde: más de 5% (10% en el mes) por encima de la referencia; rojo: igual por debajo.';
+
+  /* ----- mismo mes, año por año ----- */
+  let selM = cM;
+  function drawMes(){
+    $('alMeses').innerHTML = MES.map((m,i) => `<button class="chip" data-m="${i}" aria-pressed="${i===selM}">${m}</button>`).join('');
+    const vs = ys.map(y => ({y, v: val(y,selM)}));
+    const av = avg(vs.filter(o => o.y !== cy).map(o=>o.v));
+    const mx = Math.max(...vs.map(o=>o.v||0), av||0) || 1;
+    $('alMes').innerHTML = vs.map(o => {
+      const p = pct(o.v, av), cur = o.y === cy;
+      const live = o.y === hy && selM === hm && !closed;
+      return `<div class="yrow${cur?' cur':''}"><span class="yl">${o.y}</span>
+        <div class="ybar"><i style="width:${(o.v||0)/mx*100}%;background:${YC[o.y]||'var(--ink3)'}"></i>${av?`<span class="avg" style="left:${av/mx*100}%"></span>`:''}</div>
+        <span class="yv">${o.v ? t1(o.v) : '—'}<small>${o.v ? (live ? 'en curso' : (p!=null ? fP(p)+' vs prom.' : '')) : 'sin despachos'}</small></span></div>`;
+    }).join('');
+    const sinD = vs.filter(o=>!o.v).map(o=>o.y);
+    $('alMesNote').innerHTML = `La raya blanca es el promedio de ${MN[selM]} en los años anteriores con despachos${av?` (<b>${t1(av)}</b>)`:''}.` +
+      (sinD.length ? ` Sin despachos registrados: ${sinD.join(', ')}.` : '');
+  }
+  $('alMeses').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (!b) return; selM = +b.dataset.m; drawMes(); });
+  drawMes();
+
+  /* ----- acumulado del año ----- */
+  const on = new Set(ys.slice(-3));
+  function drawAc(){
+    $('alAcLeg').innerHTML = ys.map(y => `<button class="chip" data-y="${y}" aria-pressed="${on.has(y)}" style="color:${YC[y]||'var(--ink3)'}"><span class="dot"></span>${y}</button>`).join('');
+    const W = 520, H = 300, Pd = {l:46, r:14, t:12, b:28};
+    const s = svg(W,H);
+    const series = ys.filter(y => on.has(y)).map(y => {
+      let c = 0; const pts = [];
+      const last = y === hy ? hm : 11;
+      for (let i = 0; i <= last; i++){ c += val(y,i) || 0; pts.push(c); }
+      return {y, pts};
+    });
+    const max = Math.max(1, ...series.flatMap(o => o.pts));
+    const T = ticks(max,4), top = T[T.length-1];
+    const X = i => Pd.l + i*(W-Pd.l-Pd.r)/11, Y = v => H-Pd.b-(v/top)*(H-Pd.b-Pd.t);
+    T.forEach(t => { s.appendChild(el('line',{x1:Pd.l,x2:W-Pd.r,y1:Y(t),y2:Y(t),class:t===0?'ax':'gl'}));
+      s.appendChild(txt(Pd.l-6,Y(t)+4,nf(t/1000)+' t','tk','end')); });
+    MES.forEach((m,i) => { if (i%2===0) s.appendChild(txt(X(i),H-8,m,'tk')); });
+    series.forEach(o => {
+      const col = YC[o.y] || 'var(--ink3)';
+      s.appendChild(el('polyline',{points:o.pts.map((v,i)=>X(i)+','+Y(v)).join(' '),fill:'none',stroke:col,'stroke-width':o.y===cy?3:1.8,'stroke-linejoin':'round'}));
+      const li = o.pts.length-1;
+      s.appendChild(el('circle',{cx:X(li),cy:Y(o.pts[li]),r:o.y===cy?4:2.5,fill:col}));
+    });
+    $('alAcum').innerHTML = ''; $('alAcum').appendChild(s);
+    const a = ytd(cY,cM), b = ytd(cY-1,cM);
+    $('alAcNote').innerHTML = a && b ? `A ${MN[cM]}, ${cY} lleva <b>${t1(a)}</b> contra ${t1(b)} de ${cY-1} (${fP(pct(a,b))}). Toque un año para mostrarlo u ocultarlo.` : 'Toque un año para mostrarlo u ocultarlo.';
+  }
+  $('alAcLeg').addEventListener('click', e => { const b = e.target.closest('[data-y]'); if (!b) return; const y = +b.dataset.y; on.has(y) ? on.delete(y) : on.add(y); if (!on.size) on.add(y); drawAc(); });
+  drawAc();
+
+  /* ----- indicadores por año ----- */
+  const IND = [
+    {k:'tha', n:'t/ha', f:a=>a.tonHa, u:v=>nf(v,1)+' t/ha', proj:true},
+    {k:'rac', n:'Peso racimo', f:a=>a.pesoRacimo, u:v=>nf(v,1)+' kg'},
+    {k:'kgv', n:'Kg por viaje', f:a=>a.viajes?a.kg/a.viajes:null, u:v=>nf(v/1000,1)+' t'},
+    {k:'pre', n:'Precio', f:a=>a.precio, u:v=>'$'+nf(v)},
+  ];
+  let selI = 'tha';
+  function drawInd(){
+    $('alInd').innerHTML = IND.map(o => `<button class="chip" data-i="${o.k}" aria-pressed="${o.k===selI}">${o.n}</button>`).join('');
+    const o = IND.find(x => x.k === selI);
+    const rows = D.anual.map(a => {
+      let v = o.f(a), pj = null;
+      if (o.proj && a.parcial && a.anio === cY && cM < 11){
+        const est = D.estacionalidad.slice(0,cM+1).reduce((s,x)=>s+x,0)/100;
+        if (est > .2) pj = (ytd(cY,cM)||0)/est/HA/1000;
+      }
+      return {y:a.anio, v, pj, parcial:a.parcial};
+    });
+    const mx = Math.max(1e-9, ...rows.map(r => Math.max(r.v||0, r.pj||0)));
+    $('alIndCh').innerHTML = rows.map((r,i) => {
+      const pr = i ? rows[i-1].v : null, p = pct(r.v, pr);
+      return `<div class="yrow${r.y===cy?' cur':''}"><span class="yl">${r.y}</span>
+        <div class="ybar">${r.pj?`<i class="proj" style="width:${r.pj/mx*100}%;background:${YC[r.y]||'var(--ink3)'}"></i>`:''}<i style="width:${(r.v||0)/mx*100}%;background:${YC[r.y]||'var(--ink3)'}"></i></div>
+        <span class="yv">${r.v ? o.u(r.v) : '—'}<small>${r.pj ? 'va a ' + o.u(r.pj) : (r.parcial ? 'en curso' : (p!=null ? fP(p)+' vs año ant.' : ''))}</small></span></div>`;
+    }).join('');
+    const NOTE = {
+      tha: `La barra clara es la proyección del año con la curva normal de cosecha del lote. Lote de ${nf(HA)} ha.`,
+      rac: `Kilos de fruta divididos por racimos despachados. Sube cuando la palma llena mejor el racimo; baja con estrés de agua o abono. Depende de que cada despacho traiga el conteo de racimos.`,
+      kgv: 'Kilos promedio por viaje a la extractora. Viajes más llenos abaratan el flete por kilo.',
+      pre: 'Precio promedio pagado por kilo de fruta en el año, sin el bono de transporte.',
+    };
+    let n = NOTE[selI];
+    if (selI === 'rac' && D.racMes){
+      const ks = Object.keys(D.racMes).sort().slice(-6);
+      if (ks.length) n += ' Últimos despachos: ' + ks.map(t => `${MES[+t.slice(5)-1]} ${t.slice(2,4)}: <b>${nf(D.racMes[t].kg/D.racMes[t].rac,1)} kg</b>`).join(' · ') + '.';
+    }
+    $('alIndNote').innerHTML = n;
+  }
+  $('alInd').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (!b) return; selI = b.dataset.i; drawInd(); });
+  drawInd();
+
+  /* ----- último despacho, en vivo ----- */
+  const ud = $('ultDesp');
+  if (ud){
+    const L = (window.__recs||[]).filter(r => r.tipo === 'despacho' && +r.kg > 0).sort((a,b) => (a.fecha+a.creado) < (b.fecha+b.creado) ? 1 : -1)[0];
+    if (!L){ ud.hidden = true; }
+    else {
+      const [yy,mm,dd] = L.fecha.split('-');
+      const row = (k,v,b) => v ? `<tr><td>${b?'<b>'+k+'</b>':k}</td><td class="n">${b?'<b>'+v+'</b>':v}</td></tr>` : '';
+      ud.innerHTML = `<h3 class="sub">Último despacho registrado</h3><table class="mini">` +
+        row('Fecha', `${+dd} de ${MN[+mm-1]} de ${yy}`) +
+        row('Comprador', esc(L.cliente)) +
+        row('Tiquete', esc(L.guia)) +
+        row('Peso pagado', nf(+L.kg) + ' kg', true) +
+        row('Racimos', +L.racimos > 0 ? `${nf(+L.racimos)} · ${nf(L.kg/L.racimos,1)} kg cada uno` : '') +
+        row('Precio', +L.precio > 0 ? '$' + nf(+L.precio) + ' / kg' : '') +
+        row('Valor de la fruta', +L.precio > 0 ? '$' + nf(Math.round(L.kg*L.precio)) : '', true) +
+        row('Conductor', esc(L.conductor)) +
+        row('Flete' + (D.flete ? ' · ' + esc(D.flete.quien) : ''), D.flete ? '$' + nf(Math.round(L.kg*D.flete.tarifa)) + ' ($' + D.flete.tarifa + '/kg)' : '') +
+        row('Bono de transporte Daabon', D.bono ? '+$' + nf(Math.round(L.kg*D.bono.tarifa)) + ' ($' + D.bono.tarifa + '/kg)' : '') +
+        row('Flete neto', D.flete && D.bono ? '$' + nf(Math.round(L.kg*(D.flete.tarifa-D.bono.tarifa))) + ' ($' + (D.flete.tarifa-D.bono.tarifa) + '/kg)' : '', true) +
+        `</table>` + (L.obs ? `<p class="anote">${esc(L.obs)}</p>` : '');
+    }
+  }
+})();
+
 /* ---------- pestañas ---------- */
 (function(){
   const nav=document.getElementById('tabs');
-  const secs=[...document.querySelectorAll('section[data-tab]')];
+  const secs=[...document.querySelectorAll('#dash section[data-tab]')];
   function show(t,push){
     secs.forEach(s=>s.classList.toggle('vis', s.dataset.tab===t));
     nav.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected', b.dataset.t===t));
@@ -1592,6 +1806,147 @@ capChips('legCap'); capChips('legCap2'); drawAll();
   const ini=location.hash.slice(1);
   show(secs.some(s=>s.dataset.tab===ini)?ini:'prod',false);
 })();
+
+};
+</script>
+<script>
+(()=>{
+const dash = document.getElementById('dash'), reg = document.getElementById('reg');
+const BASE = JSON.parse(document.getElementById('baseD').textContent);
+const TPL = dash.innerHTML;
+let first = true;
+
+function build(recs){
+  const D = structuredClone(BASE);
+  const cut = D.meta.hasta;
+  const desp = recs.filter(r => r.tipo === 'despacho' && /^\d{4}-\d{2}-\d{2}$/.test(r.fecha || '') && +r.kg > 0);
+  // peso de racimo por mes, desde los despachos registrados con racimos
+  D.racMes = {};
+  for (const r of desp) if (+r.racimos > 0) {
+    const t = r.fecha.slice(0, 7), o = (D.racMes[t] ??= {kg:0, rac:0, n:0});
+    o.kg += +r.kg; o.rac += +r.racimos; o.n++;
+  }
+  let lastP = (D.precioMensual.at(-1) || {}).p || 0;
+  const nuevos = desp.filter(r => r.fecha > cut).sort((a, b) => a.fecha < b.fecha ? -1 : 1);
+  for (const r of nuevos) {
+    const y = +r.fecha.slice(0, 4), m = +r.fecha.slice(5, 7) - 1, t = r.fecha.slice(0, 7);
+    const kg = +r.kg, p = +r.precio > 0 ? +r.precio : lastP, rac = +r.racimos > 0 ? +r.racimos : 0;
+    lastP = p;
+    const arr = (D.mensualKg[y] ??= Array(12).fill(null));
+    arr[m] = (arr[m] || 0) + kg;
+    let a = D.anual.find(x => x.anio === y);
+    if (!a) {
+      const pv = D.anual.at(-1);
+      a = {anio:y, kg:0, ton:0, racimos:0, ingreso:0, otros:0, egreso:0, precio:0, pesoRacimo:0,
+           kgHa:0, tonHa:0, kgPalma:0, viajes:0, edad:(pv ? pv.edad + 1 : 0), parcial:true};
+      if (pv) pv.parcial = false;
+      D.anual.push(a);
+    }
+    a.kg += kg; a.racimos += rac; a.ingreso += kg * p; a.viajes++;
+    a.ton = Math.round(a.kg / 100) / 10; a.precio = a.ingreso / a.kg;
+    a.pesoRacimo = a.racimos ? a.kg / a.racimos : 0;
+    a.kgHa = a.kg / D.meta.ha; a.tonHa = a.kgHa / 1000; a.kgPalma = a.kg / D.meta.palmas;
+    const pm = D.precioMensual.find(x => x.t === t);
+    if (pm) { pm.p = (pm.p * pm.kg + p * kg) / (pm.kg + kg); pm.kg += kg; } else D.precioMensual.push({t, p, kg});
+    const fl = D.flujo.find(x => x.t === t);
+    if (fl) fl.i += kg * p; else D.flujo.push({t, i: kg * p, e: 0});
+    let c = D.costos.porAnio.find(x => x.anio === y);
+    if (!c) { c = {anio:y, prod:0, adm:0, fuera:0, ajusteFert:0, ing:0, ton:0, sinGastos:true, parcial:true}; D.costos.porAnio.push(c); }
+    c.ing += kg * p; c.ton = Math.round((c.ton + kg / 1000) * 100) / 100;
+    D.meta.hasta = r.fecha; D.meta.viajes++; D.meta.registros++;
+  }
+  // gastos registrados después del último mes con egresos en la hoja
+  const MAP = [
+    [['NOMINA','JORNALES','MANO DE OBRA','EMPLEADO','PILA'], 'MANO DE OBRA', 'prod', 'Mano de obra'],
+    [['COMBUSTIBLE','COMBUSTIBLE Y ACEITE','LUBRICANTES'], 'COMBUSTIBLE', 'prod', 'Combustible'],
+    [['MAQUINARIA','REPUESTOS','BULLDOZER'], 'MAQUINARIA', 'prod', 'Maquinaria'],
+    [['INSUMOS','ABONO'], 'FERTILIZACION', 'prod', 'Fertilización'],
+    [['RIEGO','LIMPIEZA','PODA'], 'LABORES CULTIVO', 'prod', 'Labores de cultivo'],
+    [['CORTE','COSECHA'], 'COSECHA', 'prod', 'Cosecha'],
+    [['TRANSPORTE'], 'TRANSPORTE', 'prod', 'Transporte de fruta'],
+    [['CONTABILIDAD','CONTADOR','ASESORIA','COMISION'], 'ADMINISTRACION', 'adm', 'Administración'],
+    [['IMPUESTOS','DIAN'], 'IMPUESTOS', 'fuera', 'Impuestos'],
+    [['OBRA CASA'], 'VARIOS', 'fuera', 'Obra de la casa'],
+    [['RETIRO'], 'RETIROS Y DEUDAS', 'fuera', 'Retiros del dueño'],
+  ];
+  const BK = {prod:'Producción', adm:'Administración', fuera:'Fuera del cultivo'};
+  const lastE = D.flujo.filter(x => x.e > 0).map(x => x.t).sort().at(-1) || '0000-00';
+  const gcut = lastE + '-31';
+  const gastos = recs.filter(r => (r.tipo === 'gasto' || (r.tipo === 'labor' && +r.valor > 0)) && /^\d{4}-\d{2}-\d{2}$/.test(r.fecha || '') && r.fecha > gcut && +r.valor > 0);
+  const addE = (y, t, v, mp) => {
+    const fl = D.flujo.find(x => x.t === t);
+    if (fl) fl.e += v; else { D.flujo.push({t, i: 0, e: v}); D.flujo.sort((a, b) => a.t < b.t ? -1 : 1); }
+    const a = D.anual.find(x => x.anio === y); if (a) a.egreso += v;
+    const ec = D.egresoCat.find(x => x.cat === mp[1]); if (ec) ec.v += v; else D.egresoCat.push({cat: mp[1], v});
+    D.egresoCat.sort((p, q) => q.v - p.v);
+    const c = D.costos.porAnio.find(x => x.anio === y); if (c) { c[mp[2]] += v; c.sinGastos = false; }
+    const dt = D.costos.detalle.find(x => x.grupo === mp[3]); if (dt) dt.v += v; else D.costos.detalle.push({bucket: BK[mp[2]], grupo: mp[3], v});
+  };
+  D.gastosNuevos = [];
+  for (const r of gastos) {
+    const y = +r.fecha.slice(0, 4), t = r.fecha.slice(0, 7), v = +r.valor, det = String(r.detalle || '').toUpperCase();
+    addE(y, t, v, MAP.find(m => m[0].includes(det)) || [[], 'VARIOS', 'prod', 'Varios de finca']);
+    D.gastosNuevos.push(r);
+  }
+  // flete de la fruta: tarifa fija por kilo (Oscar Calderón), para despachos posteriores a la hoja
+  D.flete = {tarifa: 88, quien: 'Oscar Calderón', desde: lastE, kg: 0, v: 0};
+  for (const y of Object.keys(D.mensualKg)) D.mensualKg[y].forEach((kg, m) => {
+    const t = y + '-' + String(m + 1).padStart(2, '0');
+    if (t > lastE && kg > 0) { const v = kg * D.flete.tarifa; addE(+y, t, v, MAP.find(x => x[1] === 'TRANSPORTE')); D.flete.kg += kg; D.flete.v += v; }
+  });
+  // bono de transporte que paga Daabon, como ingreso aparte de la fruta (mismo periodo del flete)
+  D.bono = {tarifa: 33, kg: 0, v: 0};
+  for (const y of Object.keys(D.mensualKg)) D.mensualKg[y].forEach((kg, m) => {
+    const t = y + '-' + String(m + 1).padStart(2, '0');
+    if (t > lastE && kg > 0) {
+      const v = kg * D.bono.tarifa;
+      const fl = D.flujo.find(x => x.t === t); if (fl) fl.i += v; else { D.flujo.push({t, i: v, e: 0}); D.flujo.sort((a, b) => a.t < b.t ? -1 : 1); }
+      const a = D.anual.find(x => x.anio === +y); if (a) a.otros = (a.otros || 0) + v;
+      const c = D.costos.porAnio.find(x => x.anio === +y); if (c) c.ing += v;
+      D.bono.kg += kg; D.bono.v += v;
+    }
+  });
+  // lluvias diarias posteriores al último cierre del cuaderno
+  const P = D.pluvio.at(-1);
+  if (P) {
+    const mm = /al (\d+)/.exec(P.parcial || '');
+    const lcut = P.t + '-' + (mm ? String(mm[1]).padStart(2, '0') : '31');
+    const ll = recs.filter(r => r.tipo === 'lluvia' && (r.fecha || '') > lcut).sort((a, b) => a.fecha < b.fecha ? -1 : 1);
+    for (const r of ll) {
+      const t = r.fecha.slice(0, 7);
+      let e = D.pluvio.find(x => x.t === t);
+      if (!e) { e = {t, mm:0, dias:0, ideam:null}; D.pluvio.push(e); }
+      e.mm += +r.mm || 0; if (+r.mm > 0) e.dias++;
+      e.parcial = 'al ' + (+r.fecha.slice(8, 10));
+    }
+  }
+  return D;
+}
+
+function render(recs){
+  const y = window.scrollY;
+  window.__recs = recs;
+  dash.innerHTML = TPL;
+  if (!first) dash.classList.add('norev');
+  first = false;
+  try { window.__dash(build(recs)); } catch (e) { console.error(e); }
+  if (!dash.hidden) window.scrollTo(0, y);
+}
+
+function route(){
+  const r = location.hash === '#registrar';
+  dash.hidden = r; reg.hidden = !r;
+  window.scrollTo(0, 0);
+}
+addEventListener('hashchange', route);
+route();
+render([]);
+
+fetch('registros.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : null).then(j => {
+  if (j && Array.isArray(j.registros)) render(j.registros);
+}).catch(() => {});
+})();
+
 </script>
 </body>
 </html>
