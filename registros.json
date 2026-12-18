@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-18T10:00:00-05:00",
+ "actualizado": "2026-12-18T10:05:00-05:00",
  "registros": [
   {
    "id": "gasto-202608-mano-obra",
@@ -134,7 +134,7 @@
    "guia": "2200004624 - 123850",
    "kg": 14930,
    "precio": 698,
-   "racimos": null
+   "racimos": 1160
   }
  ]
 }
