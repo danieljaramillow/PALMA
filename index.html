@@ -573,7 +573,7 @@ document.getElementById('kpinote').innerHTML =
 const years=Object.keys(D.mensualKg).map(Number).sort((a,b)=>a-b);
 const on = new Set(years);
 function chMes(){
-  const W=900,H=380,P={l:58,r:16,t:14,b:34};
+  const W=900,H=380,P={l:58,r:52,t:14,b:34}; const labs=[];
   const s=svg(W,H); const max=Math.max(...years.flatMap(y=>D.mensualKg[y].map(v=>v||0)));
   const T=ticks(max,5), top=T[T.length-1];
   const X=i=>P.l+i*(W-P.l-P.r)/11, Y=v=>H-P.b-(v/top)*(H-P.b-P.t);
@@ -593,7 +593,18 @@ function chMes(){
       s.appendChild(c);
     });
     const li=v.map((p,i)=>[p,i]).filter(a=>a[0]!==null).pop();
-    s.appendChild(txt(X(li[1])+9,Y(li[0])+4,String(y),'vlab','start',{fill:YC[y]}));
+    labs.push({y,x:X(li[1]),py:Y(li[0]),ly:Y(li[0])});
+  });
+  /* etiquetas finales sin encimarse: se separan en vertical y una raya las une a su punto */
+  const GAP=17; labs.sort((a,b)=>a.py-b.py);
+  for(let k=1;k<labs.length;k++) if(labs[k].ly-labs[k-1].ly<GAP) labs[k].ly=labs[k-1].ly+GAP;
+  const lim=H-P.b-2; let over=labs.length?labs[labs.length-1].ly-lim:0;
+  if(over>0) labs.forEach(o=>o.ly-=over);
+  for(let k=labs.length-2;k>=0;k--) if(labs[k+1].ly-labs[k].ly<GAP) labs[k].ly=labs[k+1].ly-GAP;
+  labs.forEach(o=>{
+    const lx=o.x+12;
+    if(Math.abs(o.ly-o.py)>1) s.appendChild(el('path',{d:`M${o.x+5} ${o.py}L${lx-2} ${o.ly}`,fill:'none',stroke:YC[o.y],'stroke-width':1,opacity:.7}));
+    s.appendChild(txt(lx,o.ly+4,String(o.y),'vlab','start',{fill:YC[o.y]}));
   });
   const c=document.getElementById('chMes'); c.innerHTML=''; c.appendChild(s);
 }
