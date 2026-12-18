@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-02T22:47:37-05:00",
+ "actualizado": "2026-12-18T10:00:00-05:00",
  "registros": [
   {
    "id": "gasto-202608-mano-obra",
@@ -31,12 +31,12 @@
    "id": "desp-2200003805",
    "tipo": "despacho",
    "fecha": "2026-10-23",
-   "kg": 17580,
-   "racimos": 1500,
-   "precio": 698,
    "cliente": "GRAN SINU",
+   "creado": "2026-10-24T14:25:00.000Z",
    "guia": "2200003805",
-   "creado": "2026-10-24T14:25:00.000Z"
+   "kg": 17580,
+   "precio": 698,
+   "racimos": 1500
   },
   {
    "id": "lluvia-2026-10-24",
@@ -79,12 +79,12 @@
    "id": "fpq0815bdbanwm3jej21",
    "tipo": "despacho",
    "fecha": "2026-11-24",
-   "kg": 12020,
-   "racimos": 1000,
-   "precio": 698,
    "cliente": "Báscula EXTRACTORA EL GRAN SINÚ (DAABON PALMA)",
+   "creado": "2026-11-25T15:17:54.040Z",
    "guia": "2200004288 - 119695",
-   "creado": "2026-11-25T15:17:54.040Z"
+   "kg": 12020,
+   "precio": 698,
+   "racimos": 1000
   },
   {
    "id": "gasto-20261201-combustible-varios",
@@ -118,12 +118,23 @@
    "id": "d6et3435xluj81cprcrn",
    "tipo": "despacho",
    "fecha": "2026-12-01",
-   "kg": 15460,
-   "racimos": 1250,
-   "precio": 698,
    "cliente": "DAABON PALMA (Báscula EXTRACTORA EL GRAN SINÚ)",
+   "creado": "2026-12-02T02:57:50.184Z",
    "guia": "2200004394 - 120938",
-   "creado": "2026-12-02T02:57:50.184Z"
+   "kg": 15460,
+   "precio": 698,
+   "racimos": 1250
+  },
+  {
+   "id": "desp-2200004624",
+   "tipo": "despacho",
+   "fecha": "2026-12-17",
+   "cliente": "DAABON PALMA (Báscula EXTRACTORA EL GRAN SINÚ)",
+   "creado": "2026-12-18T14:57:00.000Z",
+   "guia": "2200004624 - 123850",
+   "kg": 14930,
+   "precio": 698,
+   "racimos": null
   }
  ]
 }
