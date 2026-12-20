@@ -495,7 +495,7 @@ html.app #dash nav.tabs{top:env(safe-area-inset-top,0px)}
     <ul class="checks">
       <li><b>2024 no tiene un solo egreso anotado.</b> La utilidad de ese año sale inflada porque solo hay ingresos. Si los gastos quedaron en otra hoja o en otro cuaderno, hay que traerlos.</li>
       <li><b>2023 registra $61,4 millones de ingresos entre julio y noviembre sin fruta asociada.</b> Parecen pagos atrasados o liquidaciones; no los conté como producción.</li>
-      <li><b>2026 va hasta el 23 de octubre.</b> Todas las comparaciones de ese año son parciales, aunque el pico de cosecha ya pasó.</li>
+      <li><b class="corteTxt">2026 va hasta el 23 de octubre.</b> Todas las comparaciones de ese año son parciales, aunque el pico de cosecha ya pasó.</li>
       <li><b>El peso de racimo de 2022 (7,9 kg) desentona con el resto.</b> O el conteo de racimos de ese año fue estimado, o el lote joven entró con racimos chicos.</li>
       <li><b>La fertilización de 2024, 2025 y 2026 no está en la hoja.</b> Son $125 millones que confirmaste por fuera: $30 M, $50 M y $45 M. Metidos en las cuentas, cambian la utilidad de esos tres años.</li>
       <li><b>Los $45 millones de abono de 2026 están comprados y sin pagar.</b> Es una cuenta por pagar viva: la caja de 2026 se ve mejor de lo que realmente está.</li>
@@ -529,6 +529,11 @@ window.__dash=function(D){
 
 /* ---------- helpers ---------- */
 const MES = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+const MESL = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const CORTE = +D.meta.hasta.slice(8,10)+' de '+MESL[+D.meta.hasta.slice(5,7)-1];
+const CORTEC = 'al '+(+D.meta.hasta.slice(8,10))+' '+MES[+D.meta.hasta.slice(5,7)-1].toLowerCase();
+const YCORTE = D.meta.hasta.slice(0,4);
+document.querySelectorAll('.corteTxt').forEach(e=>e.textContent=YCORTE+' va hasta el '+CORTE+'.');
 const nf = (v,d=0)=>v.toLocaleString('es-CO',{minimumFractionDigits:d,maximumFractionDigits:d});
 const money = v => '$'+nf(Math.round(v));
 const mill = v => '$'+nf(v/1e6,0)+' M';
@@ -773,7 +778,7 @@ chHist();
     });
     s.appendChild(txt(W-P.r+8,P.t-14,'kg por','tk','start',{fill:'var(--amber)'}));
     s.appendChild(txt(W-P.r+8,P.t,'racimo','tk','start',{fill:'var(--amber)'}));
-    s.appendChild(txt(P.l,H-10,'* 2026 va hasta el 23 de octubre','tk','start'));
+    s.appendChild(txt(P.l,H-10,'* '+YCORTE+' va hasta el '+CORTE,'tk','start'));
     document.getElementById('chRacimo').appendChild(s);
 
     const p22=V[0].pesoRacimo, p26=V[V.length-1].pesoRacimo;
@@ -839,7 +844,7 @@ chHist();
   });
   s.appendChild(txt(W-P.r+8,P.t-6,'t/ha del','tk','start'));
   s.appendChild(txt(W-P.r+8,P.t+8,'año siguiente','tk','start'));
-  s.appendChild(txt(P.l,P.t-12,'* 2026 va hasta el 23 de octubre','tk','start'));
+  s.appendChild(txt(P.l,P.t-12,'* '+YCORTE+' va hasta el '+CORTE,'tk','start'));
   document.getElementById('chFert').appendChild(s);
 
   const f23=F.find(r=>r.anio===2023), f24=F.find(r=>r.anio===2024),
@@ -1464,7 +1469,7 @@ chHist();
   let h='<thead><tr>'+cols.map(c=>`<th>${c}</th>`).join('')+'</tr></thead><tbody>';
   A.forEach(r=>{
     h+=`<tr>
-      <td><b>${r.anio}</b>${r.parcial?' <span class="flag">al 23 oct</span>':''}</td>
+      <td><b>${r.anio}</b>${r.parcial?' <span class="flag">'+CORTEC+'</span>':''}</td>
       <td class="n">${nf(r.kg/1000,1)}</td>
       <td class="n">${nf(r.tonHa,1)}</td>
       <td class="n">${nf(r.kgPalma,0)}</td>
